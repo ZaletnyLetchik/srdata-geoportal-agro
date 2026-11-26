@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Геопортал SR Data: прогноз засух на 1–3 месяца по России, Бразилии и Индии и каталог тематических продуктов ДЗЗ.">
+<meta property="og:title" content="Геопортал SR Data">
+<meta property="og:description" content="Прогноз засух и продукты ДЗЗ: Россия, Бразилия, Индия">
+<meta property="og:image" content="thumb.png">
+<link rel="icon" href="img/logo_dark.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Геопортал SR Data</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@400;600&display=swap">
+<style> .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; } .leaflet-container { overflow: hidden; } .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; } .leaflet-tile::selection { background: transparent; } .leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; } .leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; } .leaflet-marker-icon, .leaflet-marker-shadow { display: block; } .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; } .leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; } .leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; } .leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; } .leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; } .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; } .leaflet-container { -webkit-tap-highlight-color: transparent; } .leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); } .leaflet-tile { filter: inherit; visibility: hidden; } .leaflet-tile-loaded { visibility: inherit; } .leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; } .leaflet-overlay-pane svg { -moz-user-select: none; } .leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; } .leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; } .leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; } .leaflet-vml-shape { width: 1px; height: 1px; } .leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; } .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; } .leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; } .leaflet-control { float: left; clear: both; } .leaflet-right .leaflet-control { float: right; } .leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; } .leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; } .leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; } .leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; } .leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; } svg.leaflet-zoom-animated { will-change: transform; } .leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); } .leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; } .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; } .leaflet-interactive { cursor: pointer; } .leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; } .leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; } .leaflet-popup-pane, .leaflet-control { cursor: auto; } .leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; } .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; } .leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; } .leaflet-container { background: #ddd; outline-offset: 1px; } .leaflet-container a { color: #0078A8; } .leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); } .leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; } .leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; } .leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; } .leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; } .leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; } .leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; } .leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; } .leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; } .leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; } .leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; } .leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; } .leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; } .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; } .leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; } .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; } .leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; } .leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; } .leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; } .leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; } .leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; } .leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; } .leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; } .leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; } .leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; } .leaflet-control-attribution a { text-decoration: none; } .leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; } .leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; } .leaflet-left .leaflet-control-scale { margin-left: 5px; } .leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; } .leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; } .leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; } .leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; } .leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; } .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; } .leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; } .leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; } .leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; } .leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; } .leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; } .leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); } .leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; } .leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; } .leaflet-popup-scrolled { overflow: auto; } .leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; } .leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); } .leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; } .leaflet-div-icon { background: #fff; border: 1px solid #666; } .leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); } .leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; } .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; } .leaflet-tooltip-bottom { margin-top: 6px; } .leaflet-tooltip-top { margin-top: -6px; } .leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; } .leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; } .leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; } .leaflet-tooltip-left { margin-left: -6px; } .leaflet-tooltip-right { margin-left: 6px; } .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; } .leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; } .leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; } @media print { .leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; } } </style>
+<style>
+/* Layout: one-screen app. Dark-green brand band on top, map in the centre, control panel on the left (bottom sheet on phones). */
+:root{
+  --brand:#134E4A; --brand-2:#0F3F3C; --accent:#34C759; --accent-soft:#9FE3B8; --alert:#B4441C;
+  --bg:#FBFBF9; --panel:#FFFFFF; --card:#EEF3F1; --line:#D6E0DC; --fg:#1E2022; --muted:#4A5560; --faint:#7B8791;
+  --ocean:#DCE8EC; --land:#F4F2EC; --border:#A9B5B1; --region:#5E6E6A; --city:#2E3438;
+  --focus:#1D8F42; --chip:#E3ECE8;
+  --f-body:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1716; --panel:#111E1C; --card:#182826; --line:#26403C; --fg:#E7EFEC; --muted:#A8B9B4; --faint:#7F918C;
+  --ocean:#0B1C22; --land:#1A2523; --border:#4E625D; --region:#8FA6A0; --city:#D7E3DF; --accent:#4FD675; --focus:#9FE3B8; --chip:#1F3431; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1716; --panel:#111E1C; --card:#182826; --line:#26403C; --fg:#E7EFEC; --muted:#A8B9B4; --faint:#7F918C;
+  --ocean:#0B1C22; --land:#1A2523; --border:#4E625D; --region:#8FA6A0; --city:#D7E3DF; --accent:#4FD675; --focus:#9FE3B8; --chip:#1F3431; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+header{background:var(--brand);color:#fff;display:flex;align-items:center;gap:20px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+header img{height:38px;width:auto;display:block}
+.brandtxt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brandtxt b{font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.brandtxt span{font-size:12px;color:var(--accent-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button{font:600 13px var(--f-body);color:#D5E8E2;background:transparent;border:1px solid transparent;border-radius:6px;padding:7px 12px;cursor:pointer;letter-spacing:.02em}
+nav.tabs button:hover{background:rgba(255,255,255,.08)}
+nav.tabs button[aria-selected="true"]{background:#fff;color:var(--brand)}
+nav.tabs button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,label.lyr:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.main{display:grid;grid-template-columns:380px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;min-height:0;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;display:flex;flex-direction:column;gap:18px}
+#map{min-height:0;background:var(--ocean);position:relative}
+h1{font-size:18px;line-height:1.25;margin:0;text-wrap:balance;font-weight:800;letter-spacing:.01em}
+h2{font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);font-size:13px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.grp{display:flex;flex-direction:column;gap:2px}
+.grp-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);margin:6px 0 4px}
+:root[data-theme="dark"] .grp-h{color:var(--accent-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .grp-h{color:var(--accent-soft)}}
+.grp-h i{width:10px;height:10px;border-radius:50%;display:inline-block}
+label.lyr{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:start;padding:6px 8px;border-radius:6px;cursor:pointer}
+label.lyr:hover{background:var(--card)}
+label.lyr.on{background:var(--card)}
+label.lyr input{margin:2px 0 0;accent-color:var(--brand)}
+label.lyr .t{font-size:13px}
+label.lyr .d{font-size:11px;color:var(--faint);font-family:var(--f-mono);white-space:nowrap}
+button.zoom{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;padding:0 2px;text-decoration:underline;text-underline-offset:2px}
+.card{background:var(--card);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.legend .row{display:flex;gap:8px;align-items:center}
+.legend .sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.ramp{height:10px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}
+.ramp-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--f-mono)}
+.seg{display:flex;background:var(--chip);border-radius:8px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--fg);font:600 12.5px var(--f-body);padding:7px 6px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.18);color:var(--brand)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:var(--accent-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:var(--accent-soft)}}
+select{width:100%;font:500 13px var(--f-body);padding:7px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.timebar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.timebar button{width:34px;height:34px;border-radius:50%;border:0;background:var(--brand);color:#fff;cursor:pointer;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.when{font:700 22px var(--f-body);letter-spacing:.01em}
+.when small{display:block;font:500 12px var(--f-body);color:var(--muted);letter-spacing:0}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cases button{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:8px 10px;cursor:pointer;font:600 12.5px var(--f-body);line-height:1.3}
+.cases button small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.cases button:hover{border-color:var(--brand)}
+.cases button.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.cases button.op{grid-column:1/-1;background:var(--brand);color:#fff;border-color:var(--brand)}
+.cases button.op small{color:var(--accent-soft)}
+table.sk{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.sk th,table.sk td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line)}
+table.sk th:first-child,table.sk td:first-child{text-align:left}
+table.sk th{font-weight:600;color:var(--muted);font-size:11.5px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700}
+.good{background:#D8F3E0;color:#145C2E}.mid{background:#FCEFC7;color:#7A5300}.weak{background:#F9DCD3;color:#8A2B12}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:var(--panel);border-radius:6px;padding:8px}
+.stat b{display:block;font:700 18px var(--f-body);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted);line-height:1.25;display:block}
+.chartbox{position:relative;height:190px}
+.note{font-size:12px;color:var(--muted)}
+.note b{color:var(--fg)}
+.scen label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}
+.scen output{font-family:var(--f-mono);font-weight:600}
+.gallery{display:flex;flex-direction:column;gap:18px}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img{border-radius:6px;background:#000;width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--muted)}
+figcaption b{color:var(--fg);display:block;font-size:13.5px}
+.mapnote{position:absolute;z-index:500;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;background:var(--panel);color:var(--fg);border-radius:8px;padding:8px 12px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:min(440px,calc(100% - 24px));pointer-events:none}
+.mapnote b{font-size:13px}
+.leaflet-container{background:var(--ocean);font-family:var(--f-body)}
+.leaflet-tooltip.city{background:transparent;border:0;box-shadow:none;color:var(--city);font-size:11px;font-weight:600;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land);padding:0 4px}
+.leaflet-tooltip.city::before{display:none}
+.leaflet-tooltip.tip{background:var(--panel);color:var(--fg);border:1px solid var(--line);font-size:12px;border-radius:6px}
+.leaflet-tooltip.tip::before{display:none}
+.leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--muted)!important;font-size:10px}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-control-scale-line{background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--fg);border-color:var(--muted)}
+.hidden{display:none!important}
+.loading{font-size:12px;color:var(--muted)}
+.cdi-legend{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10.5px;text-align:center}
+.cdi-legend div{padding:3px 0;border-radius:3px;color:#1E2022;font-weight:700}
+@media (max-width:820px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%}
+  header{flex-wrap:wrap;gap:10px}
+  nav.tabs{margin-left:0;width:100%}
+  nav.tabs button{flex:1;padding:7px 6px}
+  .brandtxt span{white-space:normal}
+  .main{grid-template-columns:1fr;grid-template-rows:56vh auto}
+  #map{order:1;height:56vh}
+  .mapnote{display:none}
+  aside{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header>
+  <img src="img/logo_white.png" alt="SR Data">
+  <div class="brandtxt"><b>Геопортал</b><span>Продукты ДЗЗ и прогноз засух · Россия, Бразилия, Индия</span></div>
+  <nav class="tabs" role="tablist" aria-label="Разделы">
+    <button id="tab-drought" role="tab" aria-selected="true" data-tab="drought">Прогноз засух</button>
+    <button id="tab-products" role="tab" aria-selected="false" data-tab="products">Продукты ДЗЗ</button>
+    <button id="tab-cases" role="tab" aria-selected="false" data-tab="cases">Кейсы</button>
+  </nav>
+</header>
+<div class="main">
+<aside id="panel">
+
+<!-- ============ DROUGHT ============ -->
+<section id="p-drought" class="sec" style="gap:16px">
+  <div class="sec">
+    <h1>Сервис прогнозирования засух</h1>
+    <p class="lead">Мониторинг и прогноз засухи на 1–3 месяца по спутниковым и реанализным данным: осадки, влажность корнеобитаемого слоя, температура. Сетка 0,5°, ряд 1991–2026. Нажмите на регион, чтобы увидеть его динамику.</p>
+  </div>
+  <div class="sec">
+    <h2>Кейсы и оперативный прогноз</h2>
+    <div class="cases" id="cases"></div>
+  </div>
+  <div class="sec">
+    <h2>Территория</h2>
+    <div class="seg" id="seg-dom">
+      <button data-v="ru" aria-pressed="true">Россия</button><button data-v="br" aria-pressed="false">Бразилия</button><button data-v="in" aria-pressed="false">Индия</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>Режим</h2>
+    <div class="seg" id="seg-mode">
+      <button data-v="monitor" aria-pressed="true">Мониторинг</button><button data-v="forecast" aria-pressed="false">Прогноз</button><button data-v="scenario" aria-pressed="false">Сценарий</button>
+    </div>
+  </div>
+
+  <div class="sec" id="ctl-monitor">
+    <label for="sel-var"><h2 style="margin:0 0 6px">Показатель</h2></label>
+    <select id="sel-var">
+      <option value="CDI">Комбинированный индекс засухи (классы D0–D4)</option>
+      <option value="SPI3">Осадки: SPI-3, трёхмесячный стандартизованный индекс</option>
+      <option value="SMz">Влажность корнеобитаемого слоя, аномалия z</option>
+      <option value="Tz">Температура воздуха, аномалия z</option>
+    </select>
+  </div>
+  <div class="sec hidden" id="ctl-forecast">
+    <h2>Заблаговременность</h2>
+    <div class="seg" id="seg-lead"><button data-v="1" aria-pressed="true">+1 мес.</button><button data-v="2" aria-pressed="false">+2 мес.</button><button data-v="3" aria-pressed="false">+3 мес.</button></div>
+    <div class="seg" id="seg-fv"><button data-v="fc" aria-pressed="true">Вероятность засухи</button><button data-v="obs" aria-pressed="false">Что случилось</button></div>
+  </div>
+  <div class="sec hidden scen" id="ctl-scenario">
+    <h2>Что если в следующем месяце…</h2>
+    <label for="sc-p">Осадки <output id="o-p"></output></label>
+    <input type="range" id="sc-p" min="-2.5" max="2.5" step="0.1" value="-1.5">
+    <label for="sc-t">Температура <output id="o-t"></output></label>
+    <input type="range" id="sc-t" min="-2" max="3" step="0.1" value="1.5">
+    <p class="note">Линейная модель для каждого месяца года: индекс засухи через месяц = текущее состояние почвы и осадков + заданные осадки и температура. Карта показывает итоговый класс засухи.</p>
+  </div>
+
+  <div class="sec">
+    <div class="timebar">
+      <button id="play" aria-label="Проиграть по месяцам">▶</button>
+      <div><div class="when" id="when"></div></div>
+    </div>
+    <input type="range" id="time" min="0" max="321" value="321" aria-label="Месяц">
+  </div>
+
+  <div class="sec" id="legend-d"></div>
+
+  <div class="card" id="regcard">
+    <h2 style="margin:0" id="reg-title">Регион не выбран</h2>
+    <div class="stat" id="reg-stat"></div>
+    <div class="chartbox"><canvas id="chart" aria-label="Динамика засухи в регионе"></canvas></div>
+    <p class="note" id="reg-note"></p>
+  </div>
+
+  <div class="sec">
+    <h2>Качество прогноза на независимых годах</h2>
+    <table class="sk" id="skill"></table>
+    <p class="note">ROC AUC: насколько хорошо прогноз отделяет засушливые месяцы от обычных (0,5 — случайно, 1 — идеально). BSS — выигрыш над климатической частотой. Сравнение с инерционным прогнозом «засуха продолжится». Проверка: блочная кросс-валидация по годам (1991–2002, 2003–2014, 2015–2026), модель не видела проверочные годы. Вегетационный сезон: РФ май–сентябрь, Бразилия январь–октябрь, Индия июнь–ноябрь.</p>
+  </div>
+  <div class="sec">
+    <h2>Данные и метод</h2>
+    <p class="note">Осадки, влажность корнеобитаемого слоя (GWETROOT) и температура: NASA MERRA-2 через NASA POWER (AWS Open Data), месячные значения 1991 – октябрь 2026, норма 1991–2020. SPI по гамма-распределению. Комбинированный индекс CDI = 0,35·SPI-3 + 0,45·влажность z − 0,20·температура z, стандартизован по каждой клетке и месяцу. Классы: D0 &lt; −0,52σ (30-й перцентиль), D1 &lt; −0,84σ, D2 &lt; −1,28σ, D3 &lt; −1,64σ, D4 &lt; −2,05σ. Прогноз: градиентный бустинг по текущему состоянию (CDI, SPI-1/3/6, влажность, её тренд, температура, сезон, координаты), отдельная модель на каждую заблаговременность. Обработка: SR Data.</p>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="p-products" class="sec hidden" style="gap:16px">
+  <div class="sec">
+    <h1>Каталог продуктов ДЗЗ</h1>
+    <p class="lead">Готовые тематические продукты SR Data на открытых спутниковых данных: Sentinel-1, Sentinel-2, Sentinel-5P, Copernicus DEM. Включите слой, чтобы увидеть его на карте, или нажмите на точку проекта.</p>
+  </div>
+  <div class="card hidden" id="lyr-info"></div>
+  <div class="sec" id="layer-list"></div>
+</section>
+
+<!-- ============ CASES ============ -->
+<section id="p-cases" class="sec hidden" style="gap:16px">
+  <div class="sec">
+    <h1>Как засуха выглядит из космоса</h1>
+    <p class="lead">Кейсы из презентации сервиса: карты осадков (NASA GPM IMERG) и аномалий NDVI (NOAA CDR), снимки Sentinel-2. Обработка SR Data. Чтобы открыть кейс на карте прогноза, нажмите «Показать на карте».</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+</aside>
+<div id="map"><div class="mapnote" id="mapnote"></div></div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const MONG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace('.',',').replace('-','−'):'—';
+const pct=x=>Number.isFinite(x)?Math.round(x*100)+' %':'—';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ---------------- colours ---------------- */
+const CDI_CLS=[ // [upper bound, colour, label]
+  [-2.05,'#6E1616','D4 исключительная'],[-1.64,'#B8321F','D3 экстремальная'],[-1.28,'#E0692F','D2 сильная'],
+  [-0.84,'#F2A24A','D1 умеренная'],[-0.52,'#F6DA7A','D0 сухо'],[0.84,null,'норма'],[1.28,'#8FD0C3','влажно'],[99,'#3F9AAE','очень влажно']];
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function cdiColor(v){if(!Number.isFinite(v))return null;for(const [b,c] of CDI_CLS){if(v<b)return c?[...hex(c),235]:null}return null}
+function rampFn(stops,lo,hi,alpha=225,cut=null){const S=stops.map(hex);return v=>{if(!Number.isFinite(v))return null;if(cut&&cut(v))return null;let t=(v-lo)/(hi-lo);t=Math.max(0,Math.min(1,t));const n=S.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i;return [0,1,2].map(k=>S[i][k]*(1-f)+S[i+1][k]*f).concat(alpha)}}
+const DIV_BG=['#8C510A','#D8B365','#F6E8C3','#F5F5F5','#C7EAE5','#5AB4AC','#01665E'];
+const DIV_T=['#2166AC','#67A9CF','#D1E5F0','#F7F7F7','#FDDBC7','#EF8A62','#B2182B'];
+const PROB=['#FFF4C2','#F9CB6B','#EF8A3C','#D9481E','#A11D1D','#5E0B0B'];
+const VARS={
+  CDI:{name:'Индекс засухи CDI',color:cdiColor},
+  SPI3:{name:'SPI-3',color:rampFn(DIV_BG,-2.5,2.5),lo:'−2,5 сухо',hi:'+2,5 влажно',stops:DIV_BG},
+  SMz:{name:'Влажность почвы, z',color:rampFn(DIV_BG,-2.5,2.5),lo:'−2,5 сухо',hi:'+2,5 влажно',stops:DIV_BG},
+  Tz:{name:'Температура, z',color:rampFn(DIV_T,-3,3),lo:'−3 холоднее',hi:'+3 жарче',stops:DIV_T}};
+const probColor=rampFn(PROB,0.1,0.9,215,v=>v<0.1);
+
+/* ---------------- map & basemap ---------------- */
+const map=L.map('map',{zoomControl:true,minZoom:2,maxZoom:15,worldCopyJump:true,attributionControl:true}).setView([51,58],4);
+map.attributionControl.setPrefix('');
+map.attributionControl.addAttribution('Natural Earth · NASA MERRA-2/POWER · Copernicus Sentinel · обработка SR Data');
+L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+[['base',200],['drought',320],['water',340],['products',400],['borders',440],['regions',450],['places',620],['sites',630]].forEach(([n,z])=>{map.createPane(n).style.zIndex=z});
+map.getPane('places').style.pointerEvents='none';
+const R={base:L.canvas({pane:'base'}),water:L.canvas({pane:'water'}),borders:L.canvas({pane:'borders'}),regions:L.canvas({pane:'regions',tolerance:2}),places:L.canvas({pane:'places'})};
+let BASE=null, baseLayers={}, cityLayer=L.layerGroup().addTo(map);
+function styleBase(){
+  if(!BASE)return;
+  baseLayers.countries.setStyle({fillColor:css('--land'),fillOpacity:1,stroke:false});
+  baseLayers.water.setStyle({fillColor:css('--ocean'),fillOpacity:1,stroke:false});
+  baseLayers.outline.setStyle({fill:false,color:css('--border'),weight:0.9,opacity:1});
+  baseLayers.lakes.setStyle({fillColor:css('--ocean'),fillOpacity:1,color:css('--border'),weight:0.4});
+  baseLayers.rivers.setStyle({color:css('--ocean'),weight:1,opacity:0.9});
+  regionStyleAll(); drawCities();
+}
+function drawCities(){
+  cityLayer.clearLayers(); if(!BASE)return;
+  const z=map.getZoom(), b=map.getBounds().pad(0.1);
+  const minPop=z<=3?5e6:z<=4?1.5e6:z<=5?5e5:z<=6?2.5e5:0; const boxes=[];
+  const list=BASE.cities.filter(c=>(c.p>=minPop||(c.cap&&z>=4))&&b.contains([c.y,c.x])).sort((a,b_)=>(b_.cap-a.cap)||(b_.p-a.p));
+  for(const c of list){ const pt=map.latLngToContainerPoint([c.y,c.x]); const bx=[pt.x-4,pt.y-9,pt.x+12+c.n.length*6.6,pt.y+9];
+    if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue; boxes.push(bx);
+    const m=L.circleMarker([c.y,c.x],{renderer:R.places,radius:c.cap?3.2:2.4,color:css('--city'),weight:1,fillColor:css('--land'),fillOpacity:1,interactive:false});
+    m.bindTooltip(c.n,{permanent:true,direction:'right',className:'city',offset:[3,0],interactive:false}); cityLayer.addLayer(m);}
+}
+map.on('zoomend moveend',()=>{clearTimeout(drawCities.t);drawCities.t=setTimeout(drawCities,120)});
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+
+/* ---------------- drought data ---------------- */
+const DOM={}; let regLayer=null, overlay=null, chart=null;
+const ST={tab:'drought',dom:'ru',mode:'monitor',v:'CDI',t:321,lead:1,fv:'fc',reg:{},sp:-1.5,stz:1.5,playing:null};
+async function loadDom(dom){
+  if(DOM[dom])return DOM[dom];
+  const meta=await getJSON(`data/drought_${dom}.json`);
+  // the data cube ships as a lossless 8-bit grayscale PNG: row = block*T + t, column = grid cell; last row is a 0..255 check ramp
+  const r=await fetch(`data/drought_${dom}.png`);
+  if(!r.ok)throw new Error('drought_'+dom+' '+r.status);
+  const bmp=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
+  const N=meta.nlat*meta.nlon, T=meta.T;
+  const cv=document.createElement('canvas'); cv.width=bmp.width; cv.height=bmp.height;
+  const cx=cv.getContext('2d',{willReadFrequently:true}); cx.drawImage(bmp,0,0);
+  const rgba=cx.getImageData(0,0,bmp.width,bmp.height).data; const U=new Uint8Array(bmp.width*bmp.height);
+  for(let k=0,j=0;k<U.length;k++,j+=4)U[k]=rgba[j];
+  const chk=(bmp.height-1)*N; for(let i=0;i<Math.min(N,512);i++){if(U[chk+i]!==i%256)throw new Error('данные засух прочитаны с искажением цвета, откройте страницу в Chrome, Edge или Firefox')}
+  const regions=await getJSON(`data/regions_${dom}.json`);
+  const cellsByReg={};
+  for(let i=0;i<N;i++){const r_=meta.reg[i]; if(r_>=0&&meta.valid[i]){(cellsByReg[r_]=cellsByReg[r_]||[]).push(i)}}
+  const D=Object.assign(meta,{N,U,regions,cellsByReg,
+    val(k,t,i){const u=U[(meta.vars.indexOf(k)*T+t)*N+i];return u?(u-128)/30:NaN},
+    prob(L,t,i){const u=U[4*T*N+((L-1)*T+t)*N+i];return u===255?NaN:u/200},
+    dlat:meta.lat[1]-meta.lat[0],dlon:meta.lon[1]-meta.lon[0]});
+  D.bounds=[[meta.lat[0]-D.dlat/2,meta.lon[0]-D.dlon/2],[meta.lat[meta.nlat-1]+D.dlat/2,meta.lon[meta.nlon-1]+D.dlon/2]];
+  D.regName={}; regions.features.forEach(f=>D.regName[f.properties.id]=f.properties.n);
+  DOM[dom]=D; return D;
+}
+const tLabel=(t,cap)=>{const y=2000+Math.floor(t/12),m=t%12;return (cap?MON[m][0].toUpperCase()+MON[m].slice(1):MON[m])+' '+y};
+const mercY=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
+function gridImage(D,getv,colorFn){
+  const W=D.nlon*4, y0=mercY(D.bounds[0][0]), y1=mercY(D.bounds[1][0]);
+  const xspan=(D.bounds[1][1]-D.bounds[0][1])*Math.PI/180, H=Math.round(W*(y1-y0)/xspan);
+  const vals=new Float32Array(D.N); for(let i=0;i<D.N;i++)vals[i]=D.valid[i]?getv(i):NaN;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const cx=cv.getContext('2d'); const im=cx.createImageData(W,H); const px=im.data;
+  for(let py=0;py<H;py++){
+    const my=y1-(py+0.5)/H*(y1-y0), lat=(2*Math.atan(Math.exp(my))-Math.PI/2)*180/Math.PI;
+    const fi=(lat-D.lat[0])/D.dlat; const i0=Math.floor(fi), wi=fi-i0, ic=Math.round(fi);
+    for(let qx=0;qx<W;qx++){
+      const lon=D.bounds[0][1]+(qx+0.5)/W*(D.bounds[1][1]-D.bounds[0][1]);
+      const fj=(lon-D.lon[0])/D.dlon; const j0=Math.floor(fj), wj=fj-j0, jc=Math.round(fj);
+      if(ic<0||ic>=D.nlat||jc<0||jc>=D.nlon)continue;
+      if(!Number.isFinite(vals[ic*D.nlon+jc]))continue;
+      let s=0,w=0;
+      for(const [ii,ww] of [[i0,1-wi],[i0+1,wi]])for(const [jj,vv] of [[j0,1-wj],[j0+1,wj]]){
+        if(ii<0||ii>=D.nlat||jj<0||jj>=D.nlon)continue; const v=vals[ii*D.nlon+jj]; if(!Number.isFinite(v))continue; s+=v*ww*vv; w+=ww*vv;}
+      if(!w)continue; const c=colorFn(s/w); if(!c)continue;
+      const o=(py*W+qx)*4; px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=c[3];
+    }
+  }
+  cx.putImageData(im,0,0); return cv.toDataURL('image/png');
+}
+/* scenario: CDI(t+1) = b0 + b·[CDI, SMz, SPI3, Tz, SPI1_next, Tz_next] for the target calendar month */
+function scenVal(D,t,i){const tm=((t+1)%12)+1, c=D.scenario[tm]; const x=[D.val('CDI',t,i),D.val('SMz',t,i),D.val('SPI3',t,i),D.val('Tz',t,i),ST.sp,ST.stz];
+  let s=c.b0; for(let k=0;k<6;k++)s+=c.b[k]*x[k]; return s}
+function currentField(D){
+  const t=ST.t;
+  if(ST.mode==='monitor')return {get:i=>D.val(ST.v,t,i),color:VARS[ST.v].color};
+  if(ST.mode==='forecast'){
+    if(ST.fv==='obs'&&t+ST.lead<D.T)return {get:i=>D.val('CDI',t+ST.lead,i),color:cdiColor};
+    return {get:i=>D.prob(ST.lead,t,i),color:probColor};}
+  return {get:i=>scenVal(D,t,i),color:cdiColor};
+}
+let renderTok=0;
+async function renderDrought(){
+  const tok=++renderTok; const D=await loadDom(ST.dom); if(tok!==renderTok)return;
+  const f=currentField(D); const url=gridImage(D,f.get,f.color);
+  if(overlay&&overlay._dom===ST.dom){overlay.setUrl(url)}else{ if(overlay)map.removeLayer(overlay); overlay=L.imageOverlay(url,D.bounds,{pane:'drought',opacity:0.92,interactive:false}).addTo(map); overlay._dom=ST.dom;}
+  if(!regLayer||regLayer._dom!==ST.dom){ if(regLayer)map.removeLayer(regLayer);
+    regLayer=L.geoJSON(D.regions,{renderer:R.regions,style:regionStyle,onEachFeature:(ft,l)=>{
+      l.on('click',()=>{ST.reg[ST.dom]=ft.properties.id;regionStyleAll();updateRegion()});
+      l.on('mouseover',()=>l.setStyle({weight:2.2}));l.on('mouseout',()=>l.setStyle(regionStyle(ft)));
+      l.bindTooltip(ft.properties.n,{sticky:true,className:'tip',direction:'top',offset:[0,-6]})}}).addTo(map); regLayer._dom=ST.dom;}
+  updateTexts(D); updateLegend(); updateRegion();
+}
+function regionStyle(ft){const sel=ST.reg[ST.dom]===ft.properties.id;return {color:sel?css('--fg'):css('--region'),weight:sel?2.4:0.6,opacity:sel?1:0.7,fill:true,fillOpacity:0,fillColor:'#000'}}
+function regionStyleAll(){if(regLayer)regLayer.eachLayer(l=>l.setStyle(regionStyle(l.feature)))}
+function updateTexts(D){
+  const t=ST.t, last=D.T-1;
+  let head='', sub='';
+  if(ST.mode==='monitor'){head=tLabel(t,true); sub=VARS[ST.v].name+(t===last?' · последний доступный месяц':'');}
+  else if(ST.mode==='forecast'){head=(ST.fv==='obs'?'Факт: ':'Прогноз на ')+tLabel(t+ST.lead,false); sub=`Выпуск по данным за ${tLabel(t,false)}, заблаговременность ${ST.lead} мес.`+(t===last?' · оперативный прогноз':'');
+    if(ST.fv==='obs'&&t+ST.lead>last){head='Факт ещё не наступил';}}
+  else {head='Сценарий на '+tLabel(t+1,false); sub=`Исходное состояние: ${tLabel(t,false)}`;}
+  $('#when').innerHTML=head+`<small>${sub}</small>`;
+  $('#time').max=last; $('#time').value=t;
+  const note=$('#mapnote'); const dn=D.name;
+  note.innerHTML=`<b>${dn}</b><br>${ST.mode==='forecast'&&ST.fv==='fc'?'Вероятность засухи класса D1 и сильнее':ST.mode==='scenario'?'Класс засухи по сценарию':VARS[ST.v].name} · ${head.toLowerCase().startsWith('факт ещё')?head:head}`;
+}
+function updateLegend(){
+  const el=$('#legend-d'); let h='<h2>Легенда</h2>';
+  const cdi=()=>'<div class="cdi-legend">'+CDI_CLS.map(([b,c,l])=>`<div style="background:${c||'var(--land)'};${c?'':'color:var(--muted);border:1px solid var(--line)'}" title="${l}">${l.split(' ')[0]}</div>`).join('')+'</div><div class="ramp-l"><span>засуха</span><span>норма</span><span>влажно</span></div>';
+  if(ST.mode==='forecast'&&ST.fv==='fc') h+=`<div class="ramp" style="background:linear-gradient(90deg,${PROB.join(',')})"></div><div class="ramp-l"><span>10 %</span><span>50 %</span><span>90 %</span></div><p class="note">Вероятность того, что индекс засухи будет ниже −0,84σ (класс D1 и сильнее). Климатическая частота такого события около 20 %.</p>`;
+  else if(ST.mode==='monitor'&&ST.v!=='CDI'){const v=VARS[ST.v]; h+=`<div class="ramp" style="background:linear-gradient(90deg,${v.stops.join(',')})"></div><div class="ramp-l"><span>${v.lo}</span><span>0</span><span>${v.hi}</span></div>`}
+  else h+=cdi();
+  el.innerHTML=h;
+}
+/* ---- region panel ---- */
+function regSeries(D,cells,fn){const out=[];for(let t=0;t<D.T;t++){let s=0,n=0;for(const i of cells){const v=fn(t,i);if(Number.isFinite(v)){s+=v;n++}}out.push(n?s/n:NaN)}return out}
+function updateRegion(){
+  const D=DOM[ST.dom]; if(!D)return; const id=ST.reg[ST.dom];
+  if(id===undefined||!D.cellsByReg[id]){$('#reg-title').textContent='Нажмите на регион на карте';$('#reg-stat').innerHTML='';$('#reg-note').textContent='Карточка покажет долю площади в засухе, прогноз и ряд за два года вокруг выбранного месяца.';if(chart){chart.destroy();chart=null}return}
+  const cells=D.cellsByReg[id], t=ST.t;
+  $('#reg-title').textContent=D.regName[id];
+  const share=(tt)=>{if(tt<0||tt>=D.T)return NaN;let n=0,k=0;for(const i of cells){const v=D.val('CDI',tt,i);if(Number.isFinite(v)){n++;if(v<-0.84)k++}}return n?k/n:NaN};
+  const pm=(L,tt)=>{let s=0,n=0;for(const i of cells){const v=D.prob(L,tt,i);if(Number.isFinite(v)){s+=v;n++}}return n?s/n:NaN};
+  let stats;
+  if(ST.mode==='forecast'){const tt=t+ST.lead; stats=[[pct(share(t)),'площади в засухе D1+ сейчас'],[pct(pm(ST.lead,t)),`прогноз: вероятность D1+ через ${ST.lead} мес.`],[tt<D.T?pct(share(tt)):'ещё нет','факт: доля площади D1+']]}
+  else if(ST.mode==='scenario'){let n=0,k=0,k0=0;const sp=ST.sp,st=ST.stz;for(const i of cells){const v=scenVal(D,t,i);if(Number.isFinite(v)){n++;if(v<-0.84)k++}}
+    ST.sp=0;ST.stz=0;for(const i of cells){const v=scenVal(D,t,i);if(Number.isFinite(v)&&v<-0.84)k0++}ST.sp=sp;ST.stz=st;
+    stats=[[pct(share(t)),'в засухе D1+ сейчас'],[pct(n?k0/n:NaN),'через месяц при обычной погоде'],[pct(n?k/n:NaN),'через месяц по сценарию']]}
+  else {const m=regSeries(D,cells,(tt,i)=>D.val('CDI',tt,i)); stats=[[fmt(m[t]),'средний индекс CDI, σ'],[pct(share(t)),'площади в засухе D1+'],[pct(pm(1,t)),'вероятность D1+ в следующем месяце']]}
+  $('#reg-stat').innerHTML=stats.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  // chart: 24-month window
+  const a=Math.max(0,Math.min(t-17,D.T-24)), b=Math.min(D.T-1,a+23); const lab=[],sh=[],fc=[];
+  for(let k=a;k<=b;k++){lab.push(MON[k%12].slice(0,3)+' '+String(2000+Math.floor(k/12)).slice(2));sh.push(share(k)*100);fc.push(k-ST.lead>=0?pm(ST.lead,k-ST.lead)*100:NaN)}
+  const fop=(k)=>k===t-a;
+  const cfg={type:'bar',data:{labels:lab,datasets:[
+    {type:'bar',label:'Факт: доля площади в засухе D1+, %',data:sh,backgroundColor:sh.map((_,k)=>fop(k)?'#B8321F':'#F2A24A'),borderRadius:2,order:2},
+    {type:'line',label:`Прогноз с заблаговременностью ${ST.lead} мес., вероятность D1+, %`,data:fc,borderColor:css('--fg'),backgroundColor:css('--fg'),borderWidth:1.8,pointRadius:0,tension:0.25,order:1,spanGaps:false}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+      scales:{y:{min:0,max:100,ticks:{color:css('--muted'),font:{size:10},stepSize:25,callback:v=>v+' %'},grid:{color:css('--line')}},x:{ticks:{color:css('--muted'),font:{size:9},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{display:false}}},
+      plugins:{legend:{position:'bottom',labels:{color:css('--muted'),boxWidth:10,font:{size:10.5}}},tooltip:{callbacks:{label:c=>`${c.dataset.type==='line'?'Прогноз':'Факт'}: ${Number.isFinite(c.raw)?Math.round(c.raw)+' %':'—'}`}}}}};
+  if(chart){chart.data=cfg.data;chart.options=cfg.options;chart.update('none')}else chart=new Chart($('#chart'),cfg);
+  $('#reg-note').innerHTML=`Столбцы — какая доля клеток региона была в засухе D1+ в каждый месяц. Линия — вероятность, которую модель выдала за ${ST.lead} мес. до этого месяца. Тёмный столбец — выбранный месяц.`;
+}
+function updateSkill(){
+  const D=DOM[ST.dom]; if(!D)return; const s=D.skill;
+  const cls=v=>v>=0.8?'good':v>=0.7?'mid':'weak';
+  let h='<tr><th>Заблаговр.</th><th>AUC</th><th>BSS</th><th>AUC инерц.</th><th>BSS инерц.</th></tr>';
+  for(const L of ['1','2','3']){const x=s[L];h+=`<tr><td>+${L} мес.</td><td><span class="pill ${cls(x.season.auc)}">${fmt(x.season.auc)}</span></td><td>${fmt(x.season.bss)}</td><td>${fmt(x.persistence_auc_season)}</td><td>${fmt(x.persistence_bss_season)}</td></tr>`}
+  $('#skill').innerHTML=h;
+}
+/* ---- scenario labels ---- */
+function scenLabels(){
+  const D=DOM[ST.dom]; const tm=((ST.t+1)%12); const sdT=D?D.sdT[tm]:1.5;
+  const p=ST.sp; const pw=p<=-2?'исключительно сухо':p<=-1.5?'очень сухо':p<=-1?'сухо':p<=-0.5?'немного суше нормы':p<0.5?'около нормы':p<1?'влажнее нормы':p<1.5?'влажно':'очень влажно';
+  $('#o-p').textContent=`SPI-1 ${fmt(p,1)} · ${pw}`;
+  $('#o-t').textContent=`${fmt(ST.stz,1)}σ ≈ ${ST.stz>=0?'+':'−'}${fmt(Math.abs(ST.stz*sdT),1)} °C`;
+}
+/* ---- cases ---- */
+const CASES=[
+  {k:'ru2010',dom:'ru',t:(2010-2000)*12+5,lead:1,reg:'Саратовская область',title:'Россия, 2010',sub:'прогноз из июня на июль'},
+  {k:'ru2025',dom:'ru',t:(2025-2000)*12+2,lead:1,reg:'Ростовская область',title:'Юг России, 2025',sub:'прогноз из марта на апрель'},
+  {k:'br2021',dom:'br',t:(2021-2000)*12+2,lead:1,reg:'Мату-Гросу-ду-Сул',title:'Бразилия, 2021',sub:'сафринья, март → апрель'},
+  {k:'in2015',dom:'in',t:(2015-2000)*12+6,lead:1,reg:'Махараштра',title:'Индия, 2015',sub:'Маратхвада, июль → август'},
+  {k:'op',dom:'ru',t:-1,lead:1,reg:'Ростовская область',title:'Оперативный прогноз',sub:'выпуск по данным за октябрь 2026, на ноябрь – январь',op:true}];
+async function openCase(c){
+  ST.dom=c.dom; ST.mode='forecast'; ST.fv='fc'; ST.lead=c.lead; const D=await loadDom(c.dom); ST.t=c.t<0?D.T-1:c.t;
+  const id=Object.keys(D.regName).find(k=>D.regName[k]===c.reg); if(id!==undefined)ST.reg[c.dom]=+id;
+  syncControls(); await renderDrought(); regionStyleAll(); updateSkill(); scenLabels();
+  $$('#cases button').forEach(b=>b.classList.toggle('on',b.dataset.k===c.k));
+  const f=D.regions.features.find(f=>f.properties.id===ST.reg[c.dom]);
+  if(c.op)map.fitBounds([[43,30],[58,62]]); else if(f)map.fitBounds(L.geoJSON(f).getBounds().pad(0.6),{maxZoom:6});
+}
+$('#cases').innerHTML=CASES.map(c=>`<button data-k="${c.k}" class="${c.op?'op':''}">${c.title}<small>${c.sub}</small></button>`).join('');
+$$('#cases button').forEach(b=>b.onclick=()=>{showTab('drought');openCase(CASES.find(c=>c.k===b.dataset.k))});
+/* ---- controls ---- */
+function syncControls(){
+  for(const [id,val] of [['#seg-dom',ST.dom],['#seg-mode',ST.mode],['#seg-lead',String(ST.lead)],['#seg-fv',ST.fv]])$$(id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val));
+  $('#ctl-monitor').classList.toggle('hidden',ST.mode!=='monitor');$('#ctl-forecast').classList.toggle('hidden',ST.mode!=='forecast');$('#ctl-scenario').classList.toggle('hidden',ST.mode!=='scenario');
+  $('#sel-var').value=ST.v;
+}
+function seg(id,fn){$$(id+' button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);$$('#cases button').forEach(x=>x.classList.remove('on'));syncControls();renderDrought();updateSkill();scenLabels()})}
+const DOM_VIEW={ru:[[44,30],[60,90]],br:[[-34,-62],[-5,-38]],in:[[8,68],[32,90]]};
+seg('#seg-dom',v=>{ST.dom=v;loadDom(v).then(D=>{if(ST.t>D.T-1)ST.t=D.T-1;map.fitBounds(DOM_VIEW[v])})});
+seg('#seg-mode',v=>{ST.mode=v});
+seg('#seg-lead',v=>{ST.lead=+v});
+seg('#seg-fv',v=>{ST.fv=v});
+$('#sel-var').onchange=e=>{ST.v=e.target.value;renderDrought()};
+$('#time').oninput=e=>{ST.t=+e.target.value;renderDrought();scenLabels()};
+$('#sc-p').oninput=e=>{ST.sp=+e.target.value;scenLabels();renderDrought()};
+$('#sc-t').oninput=e=>{ST.stz=+e.target.value;scenLabels();renderDrought()};
+$('#play').onclick=()=>{
+  if(ST.playing){clearInterval(ST.playing);ST.playing=null;$('#play').textContent='▶';$('#play').setAttribute('aria-label','Проиграть по месяцам');return}
+  const D=DOM[ST.dom]; if(ST.t>=D.T-1)ST.t=Math.max(0,D.T-36);
+  $('#play').textContent='❚❚';$('#play').setAttribute('aria-label','Пауза');
+  ST.playing=setInterval(()=>{if(ST.t>=D.T-1){$('#play').click();return}ST.t++;renderDrought();scenLabels()},650);
+};
+
+/* ---------------- products ---------------- */
+let CAT=[], prodLayers={}, siteLayer=L.layerGroup();
+const GCOL={'Агросектор · Россия':'#34C759','Агросектор · мир':'#E3A008','Окружающая среда':'#3F9AAE'};
+const SITES=[ // project sites: [title, lat, lon, group, layer id to open]
+  ['Пастбища Калмыкии, сцена 013',47.28,45.79,'Агросектор · Россия','kalm013_past'],['Пастбища Калмыкии, сцена 025',45.73,45.19,'Агросектор · Россия','kalm025_past'],
+  ['Пастбища Калмыкии, сцена 023',45.75,46.30,'Агросектор · Россия','kalm023_past'],['Почвы Ставрополья',44.78,42.33,'Агросектор · Россия','stav_soil'],
+  ['Цимлянское водохранилище',47.68,42.68,'Агросектор · Россия','tsim_ndci'],['Мзымта, аэропорт Сочи',43.42,39.93,'Окружающая среда','mzymta_rgb'],
+  ['Пенджаб: пшеница',30.62,75.55,'Агросектор · мир','pun_ndvi'],['Пенджаб: выжигание стерни',30.25,75.60,'Агросектор · мир','pun_burn'],
+  ['Ассам: паводок',26.5,92.5,'Агросектор · мир','assam_flood'],['Сундарбан',21.85,88.85,'Окружающая среда','sund_change'],
+  ['Нави-Мумбаи',19.0,73.07,'Окружающая среда','navi_change'],['Южный Лхонак',27.91,88.2,'Окружающая среда','lhonak'],['Джошимат',30.555,79.565,'Окружающая среда','josh_vert']];
+function legendHTML(lg){
+  if(!lg)return '';
+  if(lg.type==='classes')return '<div class="legend">'+lg.items.map(([c,t])=>`<div class="row"><span class="sw" style="background:${c}"></span><span>${t}</span></div>`).join('')+'</div>';
+  return `<div class="legend"><div class="ramp" style="background:linear-gradient(90deg,${lg.stops.join(',')})"></div><div class="ramp-l"><span>${lg.lo}</span><span>${lg.unit}</span><span>${lg.hi}</span></div></div>`;
+}
+function showInfo(c){
+  const el=$('#lyr-info'); el.classList.remove('hidden'); const m=c.meta;
+  el.innerHTML=`<h2 style="margin:0">Выбранный слой</h2><b style="font-size:14px">${c.title}</b>${legendHTML(c.legend)}
+  <dl class="kv"><dt>Регион</dt><dd>${m.region}</dd><dt>Дата</dt><dd>${m.date}</dd><dt>Данные</dt><dd>${m.source}</dd><dt>Метод</dt><dd>${m.method}</dd><dt>Разрешение</dt><dd>${m.res}</dd></dl>
+  <label for="op-${c.id}" class="note">Прозрачность слоя</label><input type="range" id="op-${c.id}" min="0.1" max="1" step="0.05" value="${prodLayers[c.id]?prodLayers[c.id].options.opacity:c.opacity}">`;
+  const r=$(`#op-${c.id}`); r.oninput=()=>{const l=prodLayers[c.id];if(l){if(l.setOpacity)l.setOpacity(+r.value);else l.setStyle({fillOpacity:+r.value})}};
+}
+async function toggleLayer(id,on,zoom){
+  const c=CAT.find(x=>x.id===id); if(!c)return;
+  if(on&&!prodLayers[id]){
+    if(c.kind==='points'){const fc=await getJSON('layers/'+c.file);
+      prodLayers[id]=L.geoJSON(fc,{pane:'products',pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#fff',weight:1.2,fillColor:'#ff2d20',fillOpacity:1}),
+        onEachFeature:(f,l)=>{const p=f.properties||{};l.bindTooltip(`Очаг горения · ${p.date||''}<br>пикселей: ${p.pixels??'—'}, B12 max ${p.max_b12??'—'}`,{className:'tip'})}});}
+    else prodLayers[id]=L.imageOverlay('layers/'+c.file,c.bounds,{pane:'products',opacity:c.opacity,interactive:false});
+    prodLayers[id].addTo(map);
+  } else if(!on&&prodLayers[id]){map.removeLayer(prodLayers[id]);delete prodLayers[id]}
+  const lab=$(`label.lyr[data-id="${id}"]`); if(lab){lab.classList.toggle('on',on);lab.querySelector('input').checked=on}
+  if(on){showInfo(c); if(innerWidth>820)$('#panel').scrollTop=0; if(zoom){const b=c.bounds?L.latLngBounds(c.bounds):prodLayers[id].getBounds(); map.fitBounds(b,{maxZoom:12,padding:[20,20]})}}
+  const any=Object.keys(prodLayers).length; if(!any)$('#lyr-info').classList.add('hidden');
+}
+function buildCatalog(){
+  const groups=[...new Set(CAT.map(c=>c.group))];
+  $('#layer-list').innerHTML=groups.map(g=>`<div class="grp"><div class="grp-h"><i style="background:${GCOL[g]}"></i>${g}</div>`+
+    CAT.filter(c=>c.group===g).map(c=>`<label class="lyr" data-id="${c.id}"><input type="checkbox" id="cb-${c.id}"><span class="t">${c.title}</span><button class="zoom" data-z="${c.id}" aria-label="Приблизить к слою">к слою</button></label>`).join('')+'</div>').join('');
+  $$('#layer-list input').forEach(cb=>cb.onchange=()=>toggleLayer(cb.id.slice(3),cb.checked,cb.checked));
+  $$('#layer-list button.zoom').forEach(b=>b.onclick=e=>{e.preventDefault();toggleLayer(b.dataset.z,true,true)});
+  SITES.forEach(([n,la,lo,g,id])=>{const m=L.circleMarker([la,lo],{pane:'sites',radius:7,color:'#fff',weight:2,fillColor:GCOL[g],fillOpacity:1});
+    m.bindTooltip(n,{className:'tip',direction:'top',offset:[0,-6]}); m.on('click',()=>toggleLayer(id,true,true)); siteLayer.addLayer(m)});
+}
+/* ---------------- cases gallery ---------------- */
+const GAL=[
+  ['ru2010_maps','Россия, 2010: осадки исчезли в июне, растительность выгорела к августу','Верхний ряд: осадки за месяц, % нормы 2001–2020 (GPM IMERG). Нижний ряд: аномалия NDVI к 2002–2013 гг. (NOAA CDR AVHRR). В июне — 26 % нормы осадков, в августе NDVI на 29 % ниже нормы. Итог года: 61 млн т зерна против 97 млн т в 2009 г.','ru2010'],
+  ['ru2025_maps','Юг России, 2025: влажность почвы упала за 2 месяца до потери зелени','Влажность почвы −1,6σ уже в апреле, NDVI −2,3σ в июне. Около 1 млн га пострадавших посевов в Ростовской области, режим ЧС федерального характера с 27.09.2025.','ru2025'],
+  ['br2021_maps','Бразилия, 2021: засуха в зоне второго урожая кукурузы','Влажность почвы −3,1σ в апреле, 50 % нормы осадков в апреле–мае. Урожайность сафриньи −27 % к прошлому сезону (CONAB).','br2021'],
+  ['dourados_s2','Бразилия, 2021: поля у Доурадуса на снимках Sentinel-2','Пик NDVI 0,64 против 0,72 в 2020 г. и 0,80 в 2022 г.; через 3 недели после заморозков NDVI упал до 0,24.','br2021'],
+  ['in2015_maps','Индия, 2015: засуха в Маратхваде','24 % нормы осадков в июле, NDVI −18 % в августе, погибло около 70 % посевов хариф.','in2015'],
+  ['chennai_s2','Индия, 2019: водный кризис в Ченнаи','Озеро Пужал на снимках Sentinel-2: 5,0 км² воды 11.05.2019 против 22,9 км² в обычный год (−78 %). Сервис считает площадь воды по каждому снимку.',null]];
+$('#gallery').innerHTML=GAL.map(([f,t,d,k])=>`<figure><img src="cases/${f}.webp" alt="${t}" loading="lazy"><figcaption><b>${t}</b>${d}${k?` <button class="zoom" data-case="${k}">Показать на карте</button>`:''}</figcaption></figure>`).join('');
+$$('#gallery button[data-case]').forEach(b=>b.onclick=()=>{showTab('drought');openCase(CASES.find(c=>c.k===b.dataset.case))});
+
+/* ---------------- tabs ---------------- */
+function showTab(t){
+  ST.tab=t; $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  for(const s of ['drought','products','cases'])$('#p-'+s).classList.toggle('hidden',s!==t);
+  const dr=t!=='products';
+  if(overlay){dr?overlay.addTo(map):map.removeLayer(overlay)} if(regLayer){dr?regLayer.addTo(map):map.removeLayer(regLayer)}
+  dr?map.removeLayer(siteLayer):siteLayer.addTo(map);
+  Object.values(prodLayers).forEach(l=>dr?map.removeLayer(l):l.addTo(map));
+  $('#mapnote').classList.toggle('hidden',!dr);
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  $('#panel').scrollTop=0;
+  if(!dr&&!showTab.pv){showTab.pv=1;map.fitBounds([[8,30],[56,95]])}
+  setTimeout(()=>map.invalidateSize(),50);
+}
+$$('nav.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['drought','products','cases'].includes(h)&&h!==ST.tab)showTab(h)});
+
+/* ---------------- theme changes ---------------- */
+new MutationObserver(()=>{styleBase();if(chart)updateRegion()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{styleBase();if(chart)updateRegion()});
+
+/* ---------------- boot ---------------- */
+(async function(){
+  $('#when').innerHTML='<span class="loading">Загрузка данных…</span>';
+  try{
+    const [base,cat]=await Promise.all([getJSON('data/basemap.json'),getJSON('data/catalog.json')]);
+    BASE=base; CAT=cat;
+    baseLayers.countries=L.geoJSON(base.countries,{renderer:R.base,interactive:false}).addTo(map);
+    baseLayers.water=L.geoJSON(base.water,{renderer:R.water,interactive:false}).addTo(map);
+    baseLayers.lakes=L.geoJSON(base.lakes,{renderer:R.water,interactive:false}).addTo(map);
+    baseLayers.outline=L.geoJSON(base.countries,{renderer:R.borders,interactive:false}).addTo(map);
+    baseLayers.rivers=L.geoJSON(base.rivers,{renderer:R.base,interactive:false}).addTo(map);
+    styleBase(); buildCatalog();
+    scenLabels(); $('#sc-p').value=ST.sp; $('#sc-t').value=ST.stz;
+    const h=location.hash.slice(1);
+    await openCase(CASES[4]);
+    if(['products','cases'].includes(h))showTab(h);
+  }catch(e){$('#when').innerHTML='<span class="loading">Не удалось загрузить данные: '+e.message+'. Обновите страницу.</span>';console.error(e)}
+})();
+</script>
+
+</body>
+</html>
