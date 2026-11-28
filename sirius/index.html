@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Космический мониторинг Сириуса, Красной Поляны и Розы Хутор: паводки, оползни, лавины, леса, снег и шлейфы взвеси по открытым спутниковым данным. SR Data.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Геопортал Сириус — Роза Хутор</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@400;600&display=swap">
+<style> .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; } .leaflet-container { overflow: hidden; } .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; } .leaflet-tile::selection { background: transparent; } .leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; } .leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; } .leaflet-marker-icon, .leaflet-marker-shadow { display: block; } .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; } .leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; } .leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; } .leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; } .leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; } .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; } .leaflet-container { -webkit-tap-highlight-color: transparent; } .leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); } .leaflet-tile { filter: inherit; visibility: hidden; } .leaflet-tile-loaded { visibility: inherit; } .leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; } .leaflet-overlay-pane svg { -moz-user-select: none; } .leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; } .leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; } .leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; } .leaflet-vml-shape { width: 1px; height: 1px; } .leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; } .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; } .leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; } .leaflet-control { float: left; clear: both; } .leaflet-right .leaflet-control { float: right; } .leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; } .leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; } .leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; } .leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; } .leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; } svg.leaflet-zoom-animated { will-change: transform; } .leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); } .leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; } .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; } .leaflet-interactive { cursor: pointer; } .leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; } .leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; } .leaflet-popup-pane, .leaflet-control { cursor: auto; } .leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; } .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; } .leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; } .leaflet-container { background: #ddd; outline-offset: 1px; } .leaflet-container a { color: #0078A8; } .leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); } .leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; } .leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; } .leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; } .leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; } .leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; } .leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; } .leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; } .leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; } .leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; } .leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; } .leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; } .leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; } .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; } .leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; } .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; } .leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; } .leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; } .leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; } .leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; } .leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; } .leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; } .leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; } .leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; } .leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; } .leaflet-control-attribution a { text-decoration: none; } .leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; } .leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; } .leaflet-left .leaflet-control-scale { margin-left: 5px; } .leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; } .leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; } .leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; } .leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; } .leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; } .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; } .leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; } .leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; } .leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; } .leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; } .leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; } .leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); } .leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; } .leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; } .leaflet-popup-scrolled { overflow: auto; } .leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; } .leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); } .leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; } .leaflet-div-icon { background: #fff; border: 1px solid #666; } .leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); } .leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; } .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; } .leaflet-tooltip-bottom { margin-top: 6px; } .leaflet-tooltip-top { margin-top: -6px; } .leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; } .leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; } .leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; } .leaflet-tooltip-left { margin-left: -6px; } .leaflet-tooltip-right { margin-left: 6px; } .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; } .leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; } .leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; } @media print { .leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; } } </style>
+<style>
+/* Layout: brand band on top; three panes — layers & legend | map | dashboard. Below 1180px the page scrolls: map, then dashboard, then layers. */
+:root{
+  --brand:#134E4A; --brand-2:#0F3F3C; --accent:#34C759; --accent-soft:#9FE3B8;
+  --bg:#F7F8F6; --panel:#FFFFFF; --card:#EEF3F1; --line:#D6E0DC; --fg:#1C2124; --muted:#4A5560; --faint:#76838C;
+  --ocean:#DDE7EA; --chip:#E3ECE8; --focus:#1D8F42;
+  --ok:#2E8B57; --warn:#C98A0B; --crit:#B4441C; --info:#2F6FD0;
+  --c1:#2F6FD0; --c2:#E07B39; --c3:#2E8B57; --c4:#A23B72; --c5:#6C7A89; --c6:#C9A227;
+  --f-body:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1514; --panel:#111D1B; --card:#172725; --line:#26403C; --fg:#E7EFEC; --muted:#A8B9B4; --faint:#7F918C;
+  --ocean:#0B1A1F; --chip:#1F3431; --focus:#9FE3B8; --accent:#4FD675;
+  --ok:#5CC08A; --warn:#E3B341; --crit:#F08A5D; --info:#6FA3F0;
+  --c1:#6FA3F0; --c2:#F0A06A; --c3:#5CC08A; --c4:#D27AAE; --c5:#9AA8B5; --c6:#E3C55A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1514; --panel:#111D1B; --card:#172725; --line:#26403C; --fg:#E7EFEC; --muted:#A8B9B4; --faint:#7F918C;
+  --ocean:#0B1A1F; --chip:#1F3431; --focus:#9FE3B8; --accent:#4FD675;
+  --ok:#5CC08A; --warn:#E3B341; --crit:#F08A5D; --info:#6FA3F0;
+  --c1:#6FA3F0; --c2:#F0A06A; --c3:#5CC08A; --c4:#D27AAE; --c5:#9AA8B5; --c6:#E3C55A; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1000;background:var(--brand)}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+header{background:var(--brand);color:#fff;display:flex;align-items:center;gap:18px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0;flex-wrap:wrap}
+header img{height:34px;width:auto;display:block}
+.brandtxt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brandtxt b{font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.brandtxt span{font-size:12px;color:var(--accent-soft)}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button{font:600 13px var(--f-body);color:#D5E8E2;background:transparent;border:1px solid transparent;border-radius:6px;padding:7px 11px;cursor:pointer;letter-spacing:.01em}
+nav.tabs button:hover{background:rgba(255,255,255,.08)}
+nav.tabs button[aria-selected="true"]{background:#fff;color:var(--brand)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.main{display:grid;grid-template-columns:290px minmax(0,1fr) 450px;min-height:0}
+aside,#dash{background:var(--panel);overflow-y:auto;min-height:0;padding-block:16px 28px;display:flex;flex-direction:column;gap:16px}
+aside{border-right:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:14px}
+#dash{border-left:1px solid var(--line);padding-left:16px;padding-right:max(16px,env(safe-area-inset-right,0px))}
+#map{min-height:0;background:var(--ocean);position:relative}
+h1{font-size:18px;line-height:1.25;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:11.5px;margin:0;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+h3{font-size:14px;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted);font-size:13px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.lyr{display:grid;grid-template-columns:18px 1fr;gap:4px 8px;align-items:start;padding:7px 8px;border-radius:6px}
+.lyr:hover,.lyr.on{background:var(--card)}
+.lyr input[type=checkbox]{margin:2px 0 0;accent-color:var(--brand)}
+.lyr label{font-size:13px;cursor:pointer}
+.lyr .src{grid-column:2;font-size:11px;color:var(--faint)}
+.lyr input[type=range]{grid-column:2;width:100%;accent-color:var(--brand);height:16px}
+.legend{display:flex;flex-direction:column;gap:10px}
+.lg{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.lg b{font-size:12px;font-weight:600}
+.lg .row{display:flex;gap:8px;align-items:center}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.18)}
+.ramp{height:10px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}
+.ramp-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--f-mono)}
+.ov{display:flex;flex-wrap:wrap;gap:6px}
+.ov label{display:flex;gap:6px;align-items:center;font-size:12.5px;background:var(--chip);border-radius:14px;padding:4px 10px;cursor:pointer}
+.ov input{accent-color:var(--brand);margin:0}
+select{width:100%;font:500 13px var(--f-body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .v{font:700 20px var(--f-body);font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--muted)}
+.kpi .l{font-size:11.5px;color:var(--muted);line-height:1.3}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .note{font-size:11.5px;color:var(--faint)}
+.chart{position:relative;height:210px}
+.chart.tall{height:260px}
+.find{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.find:first-of-type{border-top:0}
+.pill{font:700 10.5px var(--f-body);text-transform:uppercase;letter-spacing:.06em;border-radius:10px;padding:2px 8px;white-space:nowrap;color:#fff}
+.pill.crit{background:var(--crit)} .pill.warn{background:var(--warn);color:#1C2124} .pill.info{background:var(--info)} .pill.ok{background:var(--ok)}
+.find p{font-size:12.5px}
+.find a,.linkbtn{color:var(--info);cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:0;font:inherit;padding:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--muted);font-size:11px}
+tr.sel td{background:var(--card)}
+tr[data-z]{cursor:pointer}
+.qc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qc figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.qc img{border-radius:6px;display:block;width:100%}
+.qc figcaption{font-size:11px;color:var(--faint)}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;margin:0}
+dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;min-width:0}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.leaflet-container{font-family:var(--f-body);background:var(--ocean)}
+.lbl{font:600 12px var(--f-body);color:#fff;text-shadow:0 0 3px #000,0 0 6px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
+.lbl.r1{font-size:14px;font-weight:800;letter-spacing:.02em}
+.lbl.r3{font-size:11px;font-weight:500}
+.leaflet-popup-content{font-size:12.5px;line-height:1.4;margin:10px 12px}
+.leaflet-popup-content b{font-size:13px}
+.mapnote{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:500;background:var(--panel);color:var(--fg);border-radius:8px;padding:8px 10px;font-size:12px;max-width:min(380px,calc(100% - 20px));box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px}
+.mapnote b{font-size:12.5px}
+.leaflet-control-attribution{font-size:10px}
+@media (max-width:1180px){
+  body{overflow:auto} .app{height:auto;min-height:100%}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "dash" "left"}
+  #map{grid-area:map;height:62vh;min-height:360px} #dash{grid-area:dash;border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))} aside{grid-area:left;border-right:0;border-top:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px))}
+  aside,#dash{overflow:visible}
+}
+@media (max-width:520px){ nav.tabs{margin-left:0;width:100%} nav.tabs button{padding:6px 8px;font-size:12px} .kpi .v{font-size:18px} .qc{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header>
+  <img src="img/logo_white.png" alt="SR Data">
+  <div class="brandtxt"><b>Сириус — Красная Поляна — Роза Хутор</b><span>Космический мониторинг территории и акватории · SR Data</span></div>
+  <nav class="tabs" role="tablist" aria-label="Темы">
+    <button role="tab" data-t="overview">Обзор</button>
+    <button role="tab" data-t="emerg">ЧС и паводки</button>
+    <button role="tab" data-t="geo">Геологические опасности</button>
+    <button role="tab" data-t="state">Состояние территории</button>
+    <button role="tab" data-t="sea">Акватория</button>
+    <button role="tab" data-t="method">Методика</button>
+  </nav>
+</header>
+<div class="main">
+  <aside id="left">
+    <div class="sec"><h1 id="t-title"></h1><p class="lead" id="t-lead"></p></div>
+    <div class="sec"><h2>Слои темы</h2><div id="layers"></div></div>
+    <div class="sec"><h2>Легенда</h2><div class="legend" id="legend"></div></div>
+    <div class="sec"><h2>Объекты на карте</h2><div class="ov" id="overlays"></div></div>
+  </aside>
+  <div id="map" role="region" aria-label="Карта"><div class="mapnote" id="mapnote" hidden></div></div>
+  <section id="dash" aria-label="Дашборд">
+    <div class="sec"><h2>Зона анализа</h2><select id="zone" aria-label="Зона анализа"></select></div>
+    <div id="dbody" class="sec" style="gap:14px"></div>
+  </section>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(v,d=0)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:0});
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const D={};
+const LAYER_INFO={
+ flood_1115:"Вода по индексу MNDWI на снимке Sentinel-2 15.11.2026 (63 % суши под облаками). Голубым — вода там, где по 37 годам JRC GSW и лету 2025 г. её обычно нет. Застроенные участки исключены: мокрый асфальт даёт ложную воду.",
+ tsm_1115:"Концентрация взвеси сверх фона открытого моря, г/м³: отражение в красном канале B04 и алгоритм Nechad (2010). Без калибровки по пробам — для сравнения дат и участков.",
+ hand:"Высота над ближайшим водотоком (HAND) по Copernicus DEM. Чем ниже участок над руслом, тем выше вероятность затопления. Это относительный индикатор, а не зона затопления заданной обеспеченности.",
+ plume_freq:"Доля ясных дат 2018–2026, когда взвесь превышала фон на 8 г/м³ и выше при цвете, типичном для речной мути. Цветение кокколитофорид отсеяно по отношению красного к зелёному.",
+ tsm_mean:"Средняя взвесь сверх фона по 481 ясной дате 2018–2026.",
+ landslide_sus:"Взвешенная сумма факторов: уклон, кривизна, топографический индекс влажности, расстояние до водотоков и дорог, тип покрова. Классы по квантилям площади. Проверка по 8 подтверждённым событиям: AUC 0,58 — модель нуждается в геологической карте и инвентаризации оползней.",
+ avalanche:"Очаги: уклон 28–55°, выше 1000 м, без леса (Hansen <40 %), снег в январе–марте ≥40 % ясных дат. Зона выката: путь вниз по склону до угла α = 22° от верхней точки очага (упрощённая модель).",
+ change:"Пиксели, где NDVI летнего композита упал на 0,3 и более и не восстановился на следующий год. Классы по близости к инфраструктуре, руслам и уклону; 30 крупнейших склоновых участков проверены дешифрированием.",
+ insar_coh:"Средняя когерентность 12-суточных интерферограмм COMET LiCSAR, максимум по четырём трекам Sentinel-1. Выше 0,3 — смещения поверхности можно измерять. В лесу когерентность теряется.",
+ ndvi_anom:"Разница NDVI лета 2026 г. и медианы 2017–2024 гг. по летним медианным композитам Sentinel-2. Коричневый — растительность слабее нормы.",
+ ndvi2026:"Летний медианный композит Sentinel-2 2026 г. (8 ясных сцен).",
+ hansen:"Год потери древесного покрова по данным Hansen/UMD Global Forest Change. Пик 2009–2012 гг. — строительство олимпийских объектов.",
+ landcover:"ESA WorldCover 2021, 10 м, 11 классов покрова.",
+ snow_days:"Сумма по месяцам: доля ясных дат со снегом (Sentinel-2 SCL) × число дней. Снег под пологом леса спутник не видит, поэтому в лесу оценка занижена."
+};
+const THEMES={
+ overview:{title:"Сириус — Красная Поляна — Роза Хутор",lead:"Пространственная аналитика по открытым спутниковым данным 2001–2026 гг.: паводки, оползни, лавины, состояние лесов и снега, взвесь в море. Выберите тему сверху, зону — справа или кликом по карте.",
+   layers:["landcover","hansen"],on:[],ov:["zones","labels","incident"],zone:"mzymta"},
+ emerg:{title:"ЧС и паводки",lead:"Паводок 15.11.2026 и обрушение берегоукрепления Мзымты у ВПП 25.11.2026. Вода на суше и шлейф взвеси в море по одному снимку, зоны возможного затопления по рельефу.",
+   layers:["flood_1115","tsm_1115","hand"],on:["flood_1115","tsm_1115"],ov:["zones","labels","incident","rivers"],zone:"mzymta"},
+ geo:{title:"Геологические опасности",lead:"Оползни и сели 2019–2026 гг. по летним композитам Sentinel-2 с проверкой дешифрированием, восприимчивость склонов, лавинные очаги у горнолыжных трасс, применимость радарной интерферометрии.",
+   layers:["change","landslide_sus","avalanche","insar_coh"],on:["change"],ov:["zones","labels","landslides","pistes","aerialways"],zone:"rosa"},
+ state:{title:"Состояние территории",lead:"Растительность, леса, покров и снег: аномалия NDVI лета 2026 г., потери леса с 2001 г., продолжительность снежного покрова по 1 492 датам Sentinel-2.",
+   layers:["ndvi_anom","ndvi2026","hansen","landcover","snow_days"],on:["ndvi_anom"],ov:["zones","labels"],zone:"mzymta"},
+ sea:{title:"Акватория",lead:"Шлейфы взвеси Мзымты и Псоу по 481 ясной дате 2018–2026 гг. и контроль качества радарных снимков Sentinel-1 ноября 2026 г.",
+   layers:["plume_freq","tsm_mean","tsm_1115"],on:["plume_freq"],ov:["zones","labels","rivers"],zone:"sea_near"},
+ method:{title:"Методика и данные",lead:"Источники, обработка, проверки качества и ограничения. Все расчёты выполнены в облаке SR Data по открытым данным.",
+   layers:["landcover"],on:[],ov:["zones","labels"],zone:"mzymta"}
+};
+let map, RL={}, OV={}, charts=[], state={t:"overview",zone:"mzymta",on:new Set()};
+
+async function load(){
+  const f=n=>fetch(n).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
+  const names=["layers","basemap","zones_stats","timeseries","summary","labels"];
+  const g=["zones","landslides","aerialways","pistes","rivers","mzymta_incident"];
+  const res=await Promise.all([...names.map(n=>f(`data/${n}.json`)),...g.map(n=>f(`data/${n}.geojson`))]);
+  names.forEach((n,i)=>D[n]=res[i]); g.forEach((n,i)=>D[n]=res[names.length+i]);
+  D.L={}; D.layers.layers.forEach(l=>D.L[l.id]=l);
+}
+function popLs(p){return `<b>${p.verdict==='confirmed'?'Подтверждён':p.verdict==='probable'?'Вероятен':'Кандидат'}: ${p.note}</b><br>Год появления: ${p.year}<br>Площадь: ${fmt(p.area_ha,2)} га, длина ≈ ${fmt(p.length_m||0)} м<br>Высоты: ${fmt(p.elev_min)}–${fmt(p.elev_max)} м, уклон ${fmt(p.slope,1)}°<br>Падение NDVI: ${fmt(p.ndvi_drop,2)}<br>До инфраструктуры: ${fmt(p.dist_infra)} м`}
+function initMap(){
+  const b=D.layers.bounds;
+  map=L.map('map',{zoomControl:true,attributionControl:true,minZoom:10,maxZoom:16,maxBounds:L.latLngBounds(b).pad(0.15),zoomSnap:0.5});
+  map.attributionControl.setPrefix(false).addAttribution('Copernicus Sentinel-1/2, DEM (ESA) · ESA WorldCover · Hansen/UMD · JRC GSW · COMET LiCSAR · NASA MERRA-2 · Overture Maps (OSM, ODbL)');
+  map.fitBounds([[43.40,39.90],[43.72,40.33]]);
+  map.createPane('base').style.zIndex=200; map.createPane('ras').style.zIndex=350;
+  map.createPane('vec').style.zIndex=450; map.createPane('lbl').style.zIndex=640;
+  D.basemap.forEach(q=>L.imageOverlay(q.src,q.bounds,{pane:'base'}).addTo(map));
+  D.layers.layers.forEach(l=>{RL[l.id]=L.imageOverlay(l.src,D.layers.bounds,{pane:'ras',opacity:0.85,interactive:false})});
+  // overlays
+  OV.zones=L.geoJSON(D.zones,{pane:'vec',style:f=>({color:f.properties.kind==='sea'?'#7FD3FF':'#FFFFFF',weight:f.properties.kind==='basin'?1.2:2,dashArray:f.properties.kind==='basin'?'4 4':null,fill:true,fillOpacity:0.02,opacity:0.9}),
+    onEachFeature:(f,ly)=>{ly.on('click',e=>{selectZone(f.properties.id);L.popup().setLatLng(e.latlng).setContent(`<b>${f.properties.name}</b><br>${fmt(f.properties.area_km2,1)} км²`).openOn(map)}); ly.bindTooltip(f.properties.name,{sticky:true})}});
+  OV.landslides=L.geoJSON(D.landslides,{pane:'vec',style:f=>({color:f.properties.verdict==='confirmed'?'#FF2D55':f.properties.verdict==='probable'?'#FF9F1C':'#FFE066',weight:2.5,fillOpacity:0.35}),
+    onEachFeature:(f,ly)=>ly.bindPopup(popLs(f.properties))});
+  OV.landslides=L.featureGroup([OV.landslides,...D.landslides.features.map(f=>{const c=L.geoJSON(f).getBounds().getCenter(),v=f.properties.verdict;return L.circleMarker(c,{pane:'vec',radius:v==='unchecked'?4:7,color:'#fff',weight:1.5,fillColor:v==='confirmed'?'#FF2D55':v==='probable'?'#FF9F1C':'#FFE066',fillOpacity:0.95}).bindPopup(popLs(f.properties))})]);
+  OV.pistes=L.geoJSON(D.pistes,{pane:'vec',style:{color:'#FFFFFF',weight:0.8,fillColor:'#BFE8FF',fillOpacity:0.35}});
+  OV.aerialways=L.geoJSON(D.aerialways,{pane:'vec',style:{color:'#111111',weight:2,dashArray:'6 3'},onEachFeature:(f,ly)=>ly.bindTooltip((f.properties.name||'Канатная дорога')+' · '+({gondola:'гондольная',chair_lift:'кресельная',drag_lift:'бугельная',mixed_lift:'комбинированная',cable_car:'маятниковая'}[f.properties.class]||''),{sticky:true})});
+  OV.rivers=L.geoJSON(D.rivers,{pane:'vec',style:{color:'#4FC3F7',weight:1.6,opacity:0.9},onEachFeature:(f,ly)=>{if(f.properties.name)ly.bindTooltip(f.properties.name,{sticky:true})}});
+  OV.incident=L.layerGroup([L.geoJSON(D.mzymta_incident,{pane:'vec',style:f=>({color:{bank_right:'#FFD166',attack_zone:'#FF2D55',min_distance:'#FF2D55',runway_axis:'#FFFFFF'}[f.properties.kind]||'#fff',weight:f.properties.kind==='attack_zone'?5:2.5,dashArray:f.properties.kind==='runway_axis'?'8 5':null})}),
+     L.circleMarker([43.4457,39.9541],{pane:'vec',radius:9,color:'#FF2D55',weight:3,fillColor:'#FF2D55',fillOpacity:0.25}).bindPopup('<b>25.11.2026 — обрушение берегоукрепления Мзымты</b><br>Правый берег у ВПП 02/20 аэропорта Сочи, режим ЧС. По снимкам 2019–2026 гг. ось основного потока сместилась к правому берегу: медиана расстояния в межень 76 м → 39 м. Минимальное расстояние от оси ВПП до бровки — 130 м. Ясных снимков после события нет.')]);
+  OV.labels=L.layerGroup(D.labels.map(l=>L.marker([l.lat,l.lon],{pane:'lbl',interactive:false,icon:L.divIcon({className:'lbl r'+l.rank,html:l.name,iconSize:null,iconAnchor:[0,8]})})));
+  const ovn={zones:"Зоны анализа",labels:"Подписи",incident:"ЧС 25.11.2026",rivers:"Реки",landslides:"Оползни и сели",pistes:"Горнолыжные трассы",aerialways:"Канатные дороги"};
+  $('#overlays').innerHTML=Object.keys(ovn).map(k=>`<label><input type="checkbox" id="ov-${k}" data-ov="${k}">${ovn[k]}</label>`).join('');
+  $$('#overlays input').forEach(i=>i.addEventListener('change',()=>{const l=OV[i.dataset.ov]; i.checked?l.addTo(map):map.removeLayer(l)}));
+  map.on('zoomend',()=>{const z=map.getZoom(); $$('.lbl.r3').forEach(e=>e.style.display=z<12?'none':'')});
+}
+function setTheme(t){
+  if(!THEMES[t])t='overview'; state.t=t; const T=THEMES[t];
+  $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  $('#t-title').textContent=T.title; $('#t-lead').textContent=T.lead;
+  Object.values(RL).forEach(l=>map.removeLayer(l)); state.on=new Set(T.on);
+  $('#layers').innerHTML=T.layers.map(id=>{const l=D.L[id];return `<div class="lyr ${T.on.includes(id)?'on':''}" data-id="${id}"><input type="checkbox" id="ly-${id}" ${T.on.includes(id)?'checked':''}><label for="ly-${id}">${l.title}</label><span class="src">${l.src_data}</span><input type="range" id="op-${id}" min="20" max="100" value="85" aria-label="Прозрачность слоя"></div>`}).join('');
+  $$('#layers .lyr').forEach(el=>{const id=el.dataset.id, cb=el.querySelector('input[type=checkbox]'), rg=el.querySelector('input[type=range]');
+    cb.addEventListener('change',()=>{cb.checked?state.on.add(id):state.on.delete(id); el.classList.toggle('on',cb.checked); applyLayers()});
+    rg.addEventListener('input',()=>RL[id].setOpacity(rg.value/100))});
+  applyLayers();
+  Object.entries(OV).forEach(([k,l])=>{const on=T.ov.includes(k); const i=$('#ov-'+k); if(i)i.checked=on; on?l.addTo(map):map.removeLayer(l)});
+  selectZone(T.zone,true);
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+function applyLayers(){
+  const T=THEMES[state.t];
+  T.layers.forEach(id=>{state.on.has(id)?RL[id].addTo(map):map.removeLayer(RL[id])});
+  // keep stacking order: first in list on top
+  [...T.layers].reverse().forEach(id=>{if(state.on.has(id))RL[id].bringToFront()});
+  $('#legend').innerHTML=[...T.layers].filter(id=>state.on.has(id)).map(id=>{const l=D.L[id],g=l.legend;
+    const body=Array.isArray(g)?g.map(x=>`<div class="row"><span class="sw" style="background:${x.c}"></span>${x.t}</div>`).join(''):`<div class="ramp" style="background:${g.ramp}"></div><div class="ramp-l"><span>${g.lo}</span><span>${g.hi}</span></div>`;
+    return `<div class="lg"><b>${l.title}</b>${body}<span class="lead" style="font-size:11.5px">${LAYER_INFO[id]||''}</span></div>`}).join('')||'<p class="lead">Включите слой из списка выше.</p>';
+  const top=T.layers.find(id=>state.on.has(id)); const n=$('#mapnote');
+  if(top&&D.L[top].date){n.hidden=false;n.innerHTML=`<b>${D.L[top].title}</b><span>Дата съёмки: ${D.L[top].date}. ${D.L[top].src_data}.</span>`} else n.hidden=true;
+}
+function selectZone(z,quiet){
+  state.zone=z; $('#zone').value=z;
+  OV.zones.eachLayer(l=>l.setStyle({weight:l.feature.properties.id===z?3.5:(l.feature.properties.kind==='basin'?1.2:2),color:l.feature.properties.id===z?'#FFD166':(l.feature.properties.kind==='sea'?'#7FD3FF':'#FFFFFF')}));
+  renderDash();
+}
+function zoomTo(z){OV.zones.eachLayer(l=>{if(l.feature.properties.id===z)map.fitBounds(l.getBounds(),{maxZoom:14,padding:[20,20]})})}
+// ---------- charts
+function mk(el,cfg){
+  const tc=css('--muted'),gc=css('--line');
+  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:tc,boxWidth:12,font:{size:11}}},tooltip:{mode:'index',intersect:false}}},cfg.options||{});
+  const sc=cfg.options.scales||{}; for(const k in sc){sc[k].ticks=Object.assign({color:tc,font:{size:10.5}},sc[k].ticks||{});sc[k].grid=Object.assign({color:gc},sc[k].grid||{}); if(sc[k].title)sc[k].title=Object.assign({color:tc,font:{size:11}},sc[k].title)}
+  const c=new Chart(el,cfg); charts.push(c); return c;
+}
+const Z=()=>D.zones_stats[state.zone];
+const landZones=()=>Object.values(D.zones_stats).filter(z=>z.kind!=='sea');
+function kpis(a){return `<div class="kpis">${a.map(([v,u,l])=>`<div class="kpi"><span class="v">${v}${u?` <small>${u}</small>`:''}</span><span class="l">${l}</span></div>`).join('')}</div>`}
+function card(title,inner,note){return `<div class="card"><h3>${title}</h3>${inner}${note?`<p class="note">${note}</p>`:''}</div>`}
+function cv(id,tall){return `<div class="chart ${tall?'tall':''}"><canvas id="${id}"></canvas></div>`}
+function seaGuard(){const z=Z(); return z.kind==='sea'}
+function renderDash(){
+  charts.forEach(c=>c.destroy()); charts=[];
+  const t=state.t, z=Z(), S=D.summary, TS=D.timeseries; let h='';
+  const zoneHdr=`<p class="lead"><b style="color:var(--fg)">${z.name}</b> · ${fmt(z.area_km2,1)} км²${z.kind!=='sea'?` · высоты ${fmt(z.elev_min)}–${fmt(z.elev_max)} м`:''} · <button class="linkbtn" id="zz">показать на карте</button></p>`;
+  if(t==='overview'){
+    h+=kpis([[fmt(S.s2_scl),'','дат Sentinel-2 2017–2026 с маской облаков и снега'],[fmt(S.sea_dates),'','ясных дат по акватории для шлейфов взвеси'],[fmt(S.landslides_conf+S.landslides_prob),'','оползней и селей 2019–2026, подтверждено дешифрированием'],[fmt(S.hansen_total_ha),'га','потеря леса 2001–2024, из них '+fmt(S.hansen_0913_ha)+' га в 2009–2013']]);
+    h+=card('Главное по территории',`
+     <div class="find"><span class="pill crit">ЧС</span><p>25.11.2026 обрушилось берегоукрепление Мзымты у ВПП аэропорта. Поток с 2024 г. прижат к правому берегу (медиана 76 → 39 м). <button class="linkbtn" data-go="emerg">ЧС и паводки</button></p></div>
+     <div class="find"><span class="pill warn">Паводок</span><p>15.11.2026: вода вне обычных русел на ${fmt(S.newwater_1115_ru_ha)} га видимой суши, шлейф Мзымты и Псоу — ${fmt(S.plume_1115_km2,1)} км² моря. 63 % суши в тот день были под облаками.</p></div>
+     <div class="find"><span class="pill warn">Склоны</span><p>${S.landslides_conf} оползней и селей подтверждены, ${S.landslides_prob} вероятны. Самый крупный свежий — 1 га на высоте 1 370 м (2023 г.). <button class="linkbtn" data-go="geo">Геологические опасности</button></p></div>
+     <div class="find"><span class="pill warn">Лавины</span><p>${fmt(S.aval_release_ha)} га лавинных очагов; ${fmt(S.aval.pistes_ha_in_zone,1)} га горнолыжных трасс из ${fmt(S.aval.pistes_ha)} га лежат в очагах или зонах выката.</p></div>
+     <div class="find"><span class="pill info">Леса</span><p>Пик потерь леса — 2010–2011 гг. (${fmt(S.hansen_by_year['2010'])} и ${fmt(S.hansen_by_year['2011'])} га): олимпийская стройка. После 2018 г. — 20–60 га в год. <button class="linkbtn" data-go="state">Состояние территории</button></p></div>
+     <div class="find"><span class="pill info">Море</span><p>Шлейфы взвеси чаще всего весной (снеготаяние) и после ливней; у устья Мзымты мутнее всего. <button class="linkbtn" data-go="sea">Акватория</button></p></div>
+     <div class="find"><span class="pill crit">Качество</span><p>Все 10 снимков Sentinel-1 за 17–24.11.2026 над побережьем испорчены радиопомехами. Радарный мониторинг моря по ним невозможен. <button class="linkbtn" data-go="sea">Подробнее</button></p></div>`);
+    const zs=landZones();
+    h+=card('Сравнение зон',`<div class="tbl"><table><thead><tr><th>Зона</th><th>км²</th><th>Здания</th><th>Здания HAND ≤2 м</th><th>Лав. очаги, га</th><th>Снег, сут</th><th>Потеря леса, га</th></tr></thead><tbody>${zs.map(q=>`<tr data-z="${q.id}" class="${q.id===state.zone?'sel':''}"><td>${q.name}</td><td>${fmt(q.area_km2,1)}</td><td>${fmt(q.buildings)}</td><td>${fmt(q.bld_hand2)}</td><td>${fmt(q.aval_release_ha)}</td><td>${fmt(q.snow_days_med)}</td><td>${fmt(Object.values(q.hansen_loss).reduce((a,b)=>a+b,0))}</td></tr>`).join('')}</tbody></table></div>`,'Здания — Overture Maps (OSM), ноябрь 2026. HAND — высота над ближайшим водотоком. Снег — медиана продолжительности видимого снега.');
+    if(z.kind!=='sea'){ h+=card('Покров: '+z.name,zoneHdr+cv('c_lc'),'ESA WorldCover 2021, доля площади зоны.'); }
+  }
+  if(t==='emerg'){
+    h+=zoneHdr;
+    if(z.kind!=='sea') h+=kpis([[fmt(z.newwater_1115_ha,1),'га','вода вне обычного русла 15.11.2026 (видимая суша)'],[fmt(z.hand_ha['0-2']),'га','участков ниже 2 м над водотоком'],[fmt(z.bld_hand2),'','зданий ниже 2 м над водотоком'],[fmt(z.bld_hand5),'','зданий ниже 5 м над водотоком']]);
+    h+=card('Осадки над бассейном Мзымты, ноябрь 2026',cv('c_gfs'),'NOAA GFS 0,25°, среднее по 6 ячейкам бассейна, мм/сут. Модельная оценка, не наблюдения. 01–25.11 — около 405 мм.');
+    h+=card('Событие 25.11.2026: берег Мзымты у ВПП',`<dl class="kv"><dt>Что случилось</dt><dd>Обрушение берегоукрепления правого берега, около 100 м от ВПП 02/20, введён режим ЧС</dd><dt>Предпосылка</dt><dd>Ось основного потока в межень сместилась к правому берегу: медиана 76 м (2019–2023) → 39 м (08.2024–11.2026), p &lt; 0,001</dd><dt>Растительность в русле</dt><dd>Кустарник на осерёдках исчез к 2025 г. (9–11 % → менее 1 % летом)</dd><dt>Запас</dt><dd>Минимальное расстояние от оси ВПП до бровки берега — 130 м (км 1,48 от торца 02)</dd><dt>Снимки после события</dt><dd>Нет: Sentinel-2 17–27.11 в облаках, Sentinel-1 в радиопомехах</dd></dl><button class="linkbtn" id="goinc">Показать участок на карте</button>`,'По анализу SR Data от 26.11.2026: 39 дат Sentinel-2, EarthView 1 м, Copernicus DEM.');
+    h+=card('Здания в низких местах по зонам',cv('c_hand',true),'Число зданий, центр которых ниже 2 и 5 м над ближайшим водотоком. Для прибрежной низменности это индикатор, дренаж и защитные сооружения не учтены.');
+    h+=card('Месячные осадки 2017–2026',cv('c_prec'),'NASA MERRA-2, ячейка 43,5° с. ш. 40,0° в. д. (0,5° × 0,625°), до '+TS.met_last.split('-').reverse().join('.')+'.');
+  }
+  if(t==='geo'){
+    h+=zoneHdr;
+    if(z.kind!=='sea') h+=kpis([[fmt(z.landslides_confirmed+z.landslides_probable),'','оползней и селей в зоне (подтв. и вероятные)'],[fmt((z.sus_pct['4']||0)+(z.sus_pct['5']||0),1),'%','площади с высокой и очень высокой восприимчивостью'],[fmt(z.aval_release_ha),'га','лавинных очагов, '+fmt(z.aval_runout_ha)+' га зон выката'],[fmt(z.insar_ok_pct,1),'%','площади пригодно для InSAR (когерентность ≥0,3)']]);
+    h+=card('Нарушения поверхности по годам',cv('c_chg',true),'Российская часть карты, га. Год — первое лето с потерей растительности. Отбракованные при дешифрировании склоновые участки отнесены к техногенным.');
+    const ls=D.landslides.features.filter(f=>f.properties.verdict!=='unchecked').sort((a,b)=>b.properties.area_ha-a.properties.area_ha);
+    h+=card('Оползни и сели, подтверждённые по снимкам',`<div class="tbl"><table><thead><tr><th>Объект</th><th>Год</th><th>га</th><th>Высота, м</th><th>Уклон</th></tr></thead><tbody>${ls.map((f,i)=>{const p=f.properties;return `<tr data-ls="${i}"><td><button class="linkbtn">${p.verdict==='confirmed'?'●':'○'} ${p.note}</button></td><td>${p.year}</td><td>${fmt(p.area_ha,2)}</td><td>${fmt(p.elev_min)}–${fmt(p.elev_max)}</td><td>${fmt(p.slope,0)}°</td></tr>`}).join('')}</tbody></table></div>`,'● подтверждён, ○ вероятен. Ещё 18 мелких кандидатов (0,16–0,2 га) не проверены — они показаны на карте жёлтым.');
+    h+=card('Лавины и горнолыжные курорты',cv('c_av'),'Очаги и зоны выката в контурах трасс трёх курортов, га. Упрощённая модель без снегозадержания и противолавинных мероприятий.');
+    if(z.kind!=='sea') h+=card('Восприимчивость к оползням: '+z.name,cv('c_sus'),'Доля площади зоны по классам. Классы заданы квантилями по всей российской части карты.');
+  }
+  if(t==='state'){
+    h+=zoneHdr;
+    if(z.kind!=='sea'){const lo=Object.values(z.hansen_loss).reduce((a,b)=>a+b,0);
+      h+=kpis([[fmt(z.ndvi_anom2026,3),'','медианная аномалия NDVI лета 2026'],[fmt(z.ndvi_anom_neg_pct,1),'%','площади с NDVI ниже нормы на 0,1 и более'],[fmt(lo),'га','потеря леса 2001–2024 (лес 2000 г.: '+fmt(z.forest2000_ha)+' га)'],[fmt(z.snow_days_med),'сут','медиана продолжительности видимого снега']]);
+      h+=card('Потери древесного покрова по годам',cv('c_han'),'Hansen/UMD GFC v1.12, га в год.');
+      h+=card('NDVI лета по годам',cv('c_ndvi'),'Медиана по зоне, летние медианные композиты Sentinel-2 (июнь–сентябрь, 8 ясных сцен в год).');
+      h+=card('Земной покров',cv('c_lc'),'ESA WorldCover 2021, % площади зоны.');}
+    h+=card('Снег в бассейне Мзымты',cv('c_snow',true),'Площадь видимого снега по Sentinel-2 SCL на ясные даты (≥60 % бассейна без облаков), км². Снег под пологом леса не виден, площадь занижена.');
+    h+=card('Продолжительность снега по высоте',cv('c_snowel'),'Бассейн Мзымты, медиана дней в году по поясам высот.');
+  }
+  if(t==='sea'){
+    h+=zoneHdr;
+    const s=TS.sea; const last=s.date.length-1;
+    if(z.kind==='sea') h+=kpis([[fmt(z.plume_freq_pct,1),'%','средняя повторяемость шлейфа по зоне'],[fmt(z.tsm_excess_mean,2),'г/м³','средняя взвесь сверх фона'],[fmt(D.summary.plume_1115_km2,1),'км²','шлейф 15.11.2026'],[fmt(Math.max(...s.plume_km2.filter(v=>v!=null)),1),'км²','максимальный шлейф с 2018 г.']]);
+    h+=card('Площадь шлейфов взвеси по датам',cv('c_pl',true),'Акватория 0–8 км от берега, км² с превышением фона на 8 г/м³ и выше. Каждая точка — ясный снимок Sentinel-2.');
+    h+=card('Сезонность шлейфов',cv('c_plm'),'Средняя площадь шлейфа и доля дат с шлейфом больше 5 км² по месяцам, 2018–2026.');
+    h+=card('Шлейф и осадки за 5 суток',cv('c_plp'),'Осадки — NASA MERRA-2 (до 31.10.2026). Связь есть, но слабая: важны и снеготаяние, и ветер, и уровень воды в реке.');
+    h+=card('Контроль качества: Sentinel-1 в ноябре 2026',`<div class="qc"><figure><img src="img/s1_rfi_20261124.jpg" alt="Квиклук Sentinel-1D 24.11.2026 с полосами радиопомех"><figcaption>S1D, 24.11.2026, восходящий виток</figcaption></figure><figure><img src="img/s1_rfi_20261117.jpg" alt="Квиклук Sentinel-1C 17.11.2026 с полосами радиопомех"><figcaption>S1C, 17.11.2026, нисходящий виток</figcaption></figure></div><p style="font-size:12.5px">Проверено 10 снимков 16–24.11.2026 (Sentinel-1C и 1D). На всех — яркие горизонтальные полосы радиочастотных помех, над морем обратное рассеяние после калибровки +5 дБ вместо обычных −15…−25 дБ. Поиск судов и плёнок по таким данным даст ложные срабатывания, поэтому радарные продукты в портал не включены.</p>`,'Квиклуки ESA из архива AWS sentinel-s1-l1c.');
+  }
+  if(t==='method'){
+    h+=card('Источники данных',`<div class="tbl"><table><thead><tr><th>Набор</th><th>Период</th><th>Разрешение</th></tr></thead><tbody>
+      <tr><td>Sentinel-2 L2A (AWS Earth Search, тайл 37TEJ), маски SCL</td><td>2017–27.11.2026, ${fmt(S.s2_scl)} сцен</td><td>20 м (подложка 10 м)</td></tr>
+      <tr><td>Летние медианные композиты Sentinel-2</td><td>2017–2026, 8 сцен в год</td><td>20 м</td></tr>
+      <tr><td>Sentinel-1 GRD (AWS), проверка качества</td><td>16–24.11.2026, 10 сцен</td><td>—</td></tr>
+      <tr><td>COMET LiCSAR, когерентность 12 сут</td><td>2014–2024, 4 трека</td><td>≈100 м</td></tr>
+      <tr><td>Copernicus DEM GLO-30</td><td>2011–2015</td><td>30 м → 20 м</td></tr>
+      <tr><td>ESA WorldCover v200</td><td>2021</td><td>10 м</td></tr>
+      <tr><td>Hansen/UMD Global Forest Change v1.12</td><td>2001–2024</td><td>30 м</td></tr>
+      <tr><td>JRC Global Surface Water</td><td>1984–2021</td><td>30 м</td></tr>
+      <tr><td>NASA MERRA-2 (POWER), осадки</td><td>2017–10.2026</td><td>0,5° × 0,625°</td></tr>
+      <tr><td>NOAA GFS, осадки ноября</td><td>25.10–25.11.2026</td><td>0,25°</td></tr>
+      <tr><td>Overture Maps (OSM): здания, дороги, трассы, канатные дороги</td><td>релиз 18.11.2026</td><td>вектор</td></tr></tbody></table></div>`,'Система координат расчётов — UTM 37N (EPSG:32637), отображение — Web Mercator.');
+    h+=card('Проверки перед анализом',`<ul class="plain">
+      <li>Сдвиг BOA_ADD_OFFSET Sentinel-2 (базовая линия 04.00 и новее) проверен по каждой сцене: флаг каталога и 1-й перцентиль канала. Архив Earth Search переобработан (базовая линия 05.xx), сдвиг уже снят — повторно не вычитался.</li>
+      <li>Облака, тени и снег маскированы по SCL; для каждой сцены посчитана доля ясной суши и моря, в композиты взяты лучшие 8 сцен лета.</li>
+      <li>Шлейфы: фон открытого моря вычитается по каждой дате, цветение кокколитофорид (бирюзовая вода) отсеяно по отношению B04/B03.</li>
+      <li>Склоновые изменения: 30 крупнейших кандидатов проверены по снимкам до и после — 22 оказались стройкой и дорогами, 6 подтверждены, 2 вероятны.</li>
+      <li>Sentinel-1: калибровка σ⁰ по аннотациям; при +5 дБ над морем найдены радиопомехи на всех 10 сценах — данные отбракованы.</li></ul>`);
+    h+=card('Ограничения',`<ul class="plain">
+      <li>Пиксель 20 м: оползни меньше 0,16 га и узкие сели не выделяются. Нужны снимки высокого разрешения и полевая проверка.</li>
+      <li>Восприимчивость к оползням — экспертная модель без геологической карты; AUC 0,58 на 8 событиях — слабая разделимость, использовать только для сравнения участков.</li>
+      <li>HAND — относительная высота над водотоком; зоны затопления заданной обеспеченности требуют гидравлического моделирования и данных гидропостов.</li>
+      <li>Снег по SCL виден только на открытых участках; в лесу продолжительность занижена.</li>
+      <li>Взвесь — оценка по одному каналу без проб воды; абсолютные значения г/м³ ориентировочные.</li>
+      <li>InSAR-смещения не рассчитаны: интерферограммы LiCSAR по этим трекам из облака недоступны, архив обновлён до 2024 г. Показана только применимость метода.</li>
+      <li>Часть карты к юго-востоку от Псоу — Абхазия; зоны и сводки построены только по российской части.</li></ul>`);
+    h+=card('Что можно добавить',`<ul class="plain"><li>InSAR-смещения склонов (SBAS по Sentinel-1 2017–2026) для Красной Поляны и Розы Хутор.</li><li>Ежедекадный выпуск: паводки, снег, шлейфы — автоматически по новым снимкам.</li><li>Снимки сверхвысокого разрешения для подтверждения оползней и состояния берегоукреплений.</li><li>Радарный мониторинг моря после окончания помех или по другим орбитам.</li></ul>`);
+  }
+  $('#dbody').innerHTML=h;
+  $$('#dbody [data-go]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.go)));
+  $$('#dbody tr[data-z]').forEach(r=>r.addEventListener('click',()=>{selectZone(r.dataset.z);zoomTo(r.dataset.z)}));
+  const zz=$('#zz'); if(zz)zz.addEventListener('click',()=>zoomTo(state.zone));
+  const gi=$('#goinc'); if(gi)gi.addEventListener('click',()=>{OV.incident.addTo(map);$('#ov-incident').checked=true;map.setView([43.447,39.952],15)});
+  $$('#dbody tr[data-ls]').forEach(r=>r.addEventListener('click',()=>{const ls=D.landslides.features.filter(f=>f.properties.verdict!=='unchecked').sort((a,b)=>b.properties.area_ha-a.properties.area_ha)[+r.dataset.ls];
+     OV.landslides.addTo(map);$('#ov-landslides').checked=true; const g=L.geoJSON(ls); map.fitBounds(g.getBounds(),{maxZoom:15}); L.popup().setLatLng(g.getBounds().getCenter()).setContent(popLs(ls.properties)).openOn(map)}));
+  drawCharts();
+}
+function drawCharts(){
+  const t=state.t,z=Z(),TS=D.timeseries,S=D.summary; const C=n=>css(n);
+  const el=id=>document.getElementById(id);
+  if(el('c_lc')&&z.landcover){const e=Object.entries(z.landcover).sort((a,b)=>b[1]-a[1]);const col={"Леса":"#006400","Кустарники":"#FFBB22","Луга":"#C9C93A","Пашня":"#F096FF","Застройка":"#FA0000","Скалы, осыпи":"#9A9A9A","Снег, лёд":"#B8D8E8","Водоёмы":"#0064C8","Водно-болотные":"#0096A0","Мхи, лишайники":"#D8C47A"};
+    mk(el('c_lc'),{type:'bar',data:{labels:e.map(x=>x[0]),datasets:[{data:e.map(x=>x[1]),backgroundColor:e.map(x=>col[x[0]])}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'% площади'}},y:{}}}})}
+  if(el('c_gfs')){const g=TS.gfs_nov;mk(el('c_gfs'),{type:'bar',data:{labels:g.day.map(d=>d.slice(8)+'.'+d.slice(5,7)),datasets:[{label:'Среднее по бассейну',data:g.mm,backgroundColor:g.day.map(d=>d==='2026-11-15'||d==='2026-11-25'?C('--crit'):C('--c1'))},{label:'Максимум ячейки',data:g.mx,type:'line',borderColor:C('--c5'),pointRadius:0,borderWidth:1.2}]},options:{scales:{x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{title:{display:true,text:'мм/сут'}}}}})}
+  if(el('c_prec')){const p=TS.precip_month;mk(el('c_prec'),{type:'bar',data:{labels:p.month,datasets:[{label:'Осадки, мм/мес',data:p.mm,backgroundColor:C('--c1')}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{maxTicksLimit:10,callback:function(v){const l=this.getLabelForValue(v);return l.endsWith('-01')?l.slice(0,4):''},autoSkip:false,maxRotation:0}},y:{title:{display:true,text:'мм'}}}}})}
+  if(el('c_hand')){const zs=landZones();mk(el('c_hand'),{type:'bar',data:{labels:zs.map(q=>q.name.replace('Бассейн р. ','Басс. ').replace(' (в границах карты)','')),datasets:[{label:'≤2 м',data:zs.map(q=>q.bld_hand2),backgroundColor:C('--c1')},{label:'2–5 м',data:zs.map(q=>q.bld_hand5-q.bld_hand2),backgroundColor:C('--c5')}]},options:{indexAxis:'y',scales:{x:{stacked:true,title:{display:true,text:'зданий'}},y:{stacked:true,ticks:{font:{size:10}}}}}})}
+  if(el('c_chg')){const c=TS.change;mk(el('c_chg'),{type:'bar',data:{labels:c.year,datasets:[{label:'Техногенные',data:c.tech,backgroundColor:'#FF9F1C'},{label:'Склоновые',data:c.slope,backgroundColor:'#E71D36'},{label:'Русловые',data:c.river,backgroundColor:'#2EC4B6'},{label:'Прочие',data:c.other,backgroundColor:'#9AA0A6'}]},options:{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'га'}}}}})}
+  if(el('c_av')){const ids=['rosa','gorki','gazprom'].filter(i=>D.zones_stats[i]);const q=ids.map(i=>D.zones_stats[i]);mk(el('c_av'),{type:'bar',data:{labels:q.map(x=>x.name.replace('Курорт ','')),datasets:[{label:'Очаги, га',data:q.map(x=>x.aval_release_ha),backgroundColor:'#7A0177'},{label:'Выкат, га',data:q.map(x=>x.aval_runout_ha),backgroundColor:'#F768A1'}]},options:{scales:{y:{title:{display:true,text:'га'}},x:{ticks:{font:{size:10}}}}}})}
+  if(el('c_sus')&&z.sus_pct){mk(el('c_sus'),{type:'bar',data:{labels:['Очень низкая','Низкая','Средняя','Высокая','Очень высокая'],datasets:[{data:[1,2,3,4,5].map(k=>z.sus_pct[k]),backgroundColor:['#1A9850','#A6D96A','#FEE08B','#F46D43','#A50026']}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'% площади'}}}}})}
+  if(el('c_han')){const y=Object.keys(z.hansen_loss);mk(el('c_han'),{type:'bar',data:{labels:y,datasets:[{data:y.map(k=>z.hansen_loss[k]),backgroundColor:y.map(k=>k>='2008'&&k<='2013'?C('--c2'):C('--c3'))}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:8}},y:{title:{display:true,text:'га'}}}}})}
+  if(el('c_ndvi')){const y=Object.keys(z.ndvi_med);mk(el('c_ndvi'),{type:'line',data:{labels:y,datasets:[{data:y.map(k=>z.ndvi_med[k]),borderColor:C('--c3'),backgroundColor:C('--c3'),pointRadius:3,tension:.2}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'NDVI'}}}}})}
+  if(el('c_snow')){const s=TS.snow;mk(el('c_snow'),{type:'line',data:{datasets:[{label:'Снег, км²',data:s.date.map((d,i)=>({x:Date.parse(d),y:s.snow_km2[i]})),borderColor:C('--c1'),backgroundColor:C('--c1'),pointRadius:1.5,borderWidth:1,showLine:true,tension:0}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>new Date(it[0].parsed.x).toLocaleDateString('ru-RU')}}},scales:{x:{type:'linear',ticks:{callback:v=>new Date(v).getFullYear(),maxTicksLimit:10}},y:{title:{display:true,text:'км²'}}}}})}
+  if(el('c_snowel')){const b=S.snow_days_basin_bands;mk(el('c_snowel'),{type:'bar',data:{labels:Object.keys(b).map(k=>k+' м'),datasets:[{data:Object.values(b),backgroundColor:C('--c1')}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'сут/год'}}}}})}
+  if(el('c_pl')){const s=TS.sea;const pts=s.date.map((d,i)=>({x:Date.parse(d),y:s.plume_km2[i],m:+d.slice(5,7)}));const sc=m=>m>=3&&m<=6?C('--c2'):m>=10||m<=2?C('--c1'):C('--c5');
+    mk(el('c_pl'),{type:'scatter',data:{datasets:[{label:'Шлейф, км²',data:pts,pointBackgroundColor:pts.map(p=>p.x===Date.parse('2026-11-15')?C('--crit'):sc(p.m)),pointRadius:pts.map(p=>p.x===Date.parse('2026-11-15')?6:2.5)}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>new Date(c.parsed.x).toLocaleDateString('ru-RU')+': '+fmt(c.parsed.y,1)+' км²'}}},scales:{x:{type:'linear',ticks:{callback:v=>new Date(v).getFullYear(),maxTicksLimit:10}},y:{title:{display:true,text:'км²'}}}}})}
+  if(el('c_plm')){const s=TS.sea;const m=Array.from({length:12},()=>[]);s.date.forEach((d,i)=>{if(s.plume_km2[i]!=null)m[+d.slice(5,7)-1].push(s.plume_km2[i])});
+    const mn=m.map(a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null), fr=m.map(a=>a.length?100*a.filter(v=>v>5).length/a.length:null);
+    mk(el('c_plm'),{type:'bar',data:{labels:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],datasets:[{label:'Средний шлейф, км²',data:mn,backgroundColor:C('--c2'),yAxisID:'y'},{label:'Дат с шлейфом >5 км², %',data:fr,type:'line',borderColor:C('--c1'),backgroundColor:C('--c1'),yAxisID:'y1',pointRadius:2}]},options:{scales:{y:{title:{display:true,text:'км²'}},y1:{position:'right',title:{display:true,text:'%'},grid:{drawOnChartArea:false}}}}})}
+  if(el('c_plp')){const s=TS.sea;const pts=s.date.map((d,i)=>({x:s.p5[i],y:s.plume_km2[i]})).filter(p=>p.x!=null&&p.y!=null);
+    mk(el('c_plp'),{type:'scatter',data:{datasets:[{data:pts,pointBackgroundColor:C('--c1'),pointRadius:2.5}]},options:{plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'осадки за 5 сут, мм'}},y:{title:{display:true,text:'шлейф, км²'}}}}})}
+}
+(async()=>{
+  try{await load()}catch(e){$('#dbody').innerHTML='<p class="lead">Не удалось загрузить данные портала. Обновите страницу.</p>';return}
+  initMap();
+  const zs=Object.values(D.zones_stats); const grp={coast:'Побережье',mount:'Горный кластер',ski:'Горнолыжные курорты',basin:'Бассейны рек',sea:'Акватория'};
+  $('#zone').innerHTML=Object.entries(grp).map(([k,n])=>`<optgroup label="${n}">${zs.filter(z=>z.kind===k).map(z=>`<option value="${z.id}">${z.name}</option>`).join('')}</optgroup>`).join('');
+  $('#zone').addEventListener('change',e=>{selectZone(e.target.value);zoomTo(e.target.value)});
+  $$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.t)));
+  setTheme((location.hash||'').slice(1)||'overview');
+  addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t!==state.t)setTheme(t)});
+  const mq=matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener&&mq.addEventListener('change',()=>renderDash());
+  new MutationObserver(()=>renderDash()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+
+</body>
+</html>

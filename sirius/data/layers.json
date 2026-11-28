@@ -1,0 +1,275 @@
+{
+"bounds": [
+[
+43.326833655412784,
+39.764791064803305
+],
+[
+43.782459332363565,
+40.36391475757887
+]
+],
+"layers": [
+{
+"id": "flood_1115",
+"src": "layers/flood_1115.png",
+"legend": [
+{
+"c": "#2F6FD0",
+"t": "Вода в руслах (обычная)"
+},
+{
+"c": "#00E5FF",
+"t": "Вода вне меженного русла 15.11 (пойма, осерёдки, подтопление)"
+}
+],
+"title": "Паводок 15.11.2026: вода на суше",
+"group": "emerg",
+"date": "15.11.2026",
+"src_data": "Sentinel-2 L2A (MNDWI), JRC GSW",
+"stats": {
+"newwater_ha": 566.3,
+"water_ha": 12444.1,
+"cloud_land": 0.63
+}
+},
+{
+"id": "tsm_1115",
+"src": "layers/tsm_1115.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#ffffe5,#fec44f,#cc4c02,#662506)",
+"lo": "0",
+"hi": "60 г/м³"
+},
+"title": "Шлейф взвеси 15.11.2026 (превышение над фоном)",
+"group": "emerg",
+"date": "15.11.2026",
+"src_data": "Sentinel-2 L2A B04, алгоритм Nechad (2010)"
+},
+{
+"id": "hand",
+"src": "layers/hand.png",
+"legend": [
+{
+"c": "#08519C",
+"t": "0–2 м над ближайшим водотоком"
+},
+{
+"c": "#4292C6",
+"t": "2–5 м"
+},
+{
+"c": "#9ECAE1",
+"t": "5–10 м"
+}
+],
+"title": "Зоны возможного затопления (HAND)",
+"group": "emerg",
+"src_data": "Copernicus DEM GLO-30, расчёт HAND"
+},
+{
+"id": "plume_freq",
+"src": "layers/plume_freq.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#fcfdbf,#fc8961,#b73779,#51127c,#000004)",
+"lo": "0 %",
+"hi": "25 % дат"
+},
+"title": "Повторяемость шлейфов взвеси 2018–2026",
+"group": "sea",
+"src_data": "Sentinel-2 L2A, 481 ясная дата"
+},
+{
+"id": "landslide_sus",
+"src": "layers/landslide_sus.png",
+"legend": [
+{
+"c": "#1A9850",
+"t": "Очень низкая (50 % площади)"
+},
+{
+"c": "#A6D96A",
+"t": "Низкая (25 %)"
+},
+{
+"c": "#FEE08B",
+"t": "Средняя (15 %)"
+},
+{
+"c": "#F46D43",
+"t": "Высокая (7 %)"
+},
+{
+"c": "#A50026",
+"t": "Очень высокая (3 %)"
+}
+],
+"title": "Восприимчивость к оползням (экспертная модель)",
+"group": "geo",
+"src_data": "Copernicus DEM, ESA WorldCover, Overture/OSM"
+},
+{
+"id": "avalanche",
+"src": "layers/avalanche.png",
+"legend": [
+{
+"c": "#7A0177",
+"t": "Очаги зарождения (уклон 28–55°, без леса, снег)"
+},
+{
+"c": "#F768A1",
+"t": "Зона выката (угол α ≥ 22°)"
+}
+],
+"title": "Лавинные очаги и зоны выката",
+"group": "geo",
+"src_data": "Copernicus DEM, Hansen treecover, снег по Sentinel-2 SCL"
+},
+{
+"id": "change",
+"src": "layers/change.png",
+"legend": [
+{
+"c": "#FF9F1C",
+"t": "Техногенные (стройка, дороги, трассы)"
+},
+{
+"c": "#2EC4B6",
+"t": "Русловые процессы"
+},
+{
+"c": "#E71D36",
+"t": "Склоновые (оползни, сели, обвалы)"
+},
+{
+"c": "#B8B8B8",
+"t": "Прочие нарушения растительности"
+}
+],
+"title": "Нарушения поверхности 2019–2026",
+"group": "geo",
+"src_data": "Sentinel-2 L2A, летние композиты 2017–2026"
+},
+{
+"id": "insar_coh",
+"src": "layers/insar_coh.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#00204c,#575d6d,#a59c74,#ffe945)",
+"lo": "0,05",
+"hi": "0,5"
+},
+"title": "Пригодность для InSAR: когерентность 12 сут",
+"group": "geo",
+"src_data": "COMET LiCSAR, 4 трека Sentinel-1"
+},
+{
+"id": "ndvi_anom",
+"src": "layers/ndvi_anom.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#8c510a,#f6e8c3,#f5f5f5,#c7eae5,#01665e)",
+"lo": "−0,25",
+"hi": "+0,25"
+},
+"title": "Аномалия NDVI лета 2026 к норме 2017–2024",
+"group": "state",
+"src_data": "Sentinel-2 L2A, летние медианные композиты"
+},
+{
+"id": "ndvi2026",
+"src": "layers/ndvi2026.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#a50026,#fdae61,#ffffbf,#a6d96a,#006837)",
+"lo": "0",
+"hi": "0,9"
+},
+"title": "NDVI, лето 2026",
+"group": "state",
+"src_data": "Sentinel-2 L2A"
+},
+{
+"id": "hansen",
+"src": "layers/hansen.png",
+"legend": {
+"ramp": "linear-gradient(90deg,#0d0887,#9c179e,#ed7953,#f0f921)",
+"lo": "2001",
+"hi": "2024"
+},
+"title": "Потери древесного покрова 2001–2024",
+"group": "state",
+"src_data": "Hansen / UMD Global Forest Change v1.12"
+},
+{
+"id": "landcover",
+"src": "layers/landcover.png",
+"legend": [
+{
+"c": "#006400",
+"t": "Леса"
+},
+{
+"c": "#FFBB22",
+"t": "Кустарники"
+},
+{
+"c": "#FFFF4C",
+"t": "Луга"
+},
+{
+"c": "#F096FF",
+"t": "Пашня"
+},
+{
+"c": "#FA0000",
+"t": "Застройка"
+},
+{
+"c": "#B4B4B4",
+"t": "Скалы, осыпи"
+},
+{
+"c": "#F0F0F0",
+"t": "Снег, лёд"
+},
+{
+"c": "#0064C8",
+"t": "Водоёмы"
+},
+{
+"c": "#0096A0",
+"t": "Водно-болотные"
+},
+{
+"c": "#FAE6A0",
+"t": "Мхи, лишайники"
+}
+],
+"title": "Земной покров (ESA WorldCover 2021)",
+"group": "state",
+"src_data": "ESA WorldCover 10 м v200"
+},
+{
+"id": "snow_days",
+"src": "layers/snow_days.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#f7fbff,#9ecae1,#4292c6,#08306b)",
+"lo": "5",
+"hi": "220 сут"
+},
+"title": "Продолжительность снежного покрова",
+"group": "state",
+"src_data": "Sentinel-2 SCL, 2017–2026 (видимый снег)"
+},
+{
+"id": "tsm_mean",
+"src": "layers/tsm_mean.webp",
+"legend": {
+"ramp": "linear-gradient(90deg,#ffffe5,#fec44f,#cc4c02,#662506)",
+"lo": "0",
+"hi": "8 г/м³"
+},
+"title": "Средняя взвесь сверх фона 2018–2026",
+"group": "sea",
+"src_data": "Sentinel-2 L2A, алгоритм Nechad (2010)"
+}
+]
+}
